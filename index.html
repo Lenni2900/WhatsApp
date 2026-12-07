@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chat-Viewer für WhatsApp-Exporte</title>
+<meta name="claude:search" content="Ein Betrachter für exportierte WhatsApp-Chats, der komplett im Browser läuft. Man wählt die exportierte ZIP-Datei, danach erscheint der Verlauf mit Sprechblasen, Fotos, Videos und Sprachnachrichten wie in der Messenger-App. Nachrichten lassen sich mit Stern markieren, durchsuchen und nach Datum anspringen; der Chat bleibt auf dem Gerät gespeichert.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chat">
+<meta name="theme-color" content="#008069">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root {
+  --bg: #efeae2;
+  --pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23000' stroke-opacity='.05' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='22' cy='24' r='7'/%3E%3Cpath d='M70 14l8 14H62z'/%3E%3Cpath d='M118 20h16M126 12v16'/%3E%3Cpath d='M14 78c6-8 12 8 18 0s12 8 18 0'/%3E%3Crect x='84' y='64' width='14' height='14' rx='3' transform='rotate(15 91 71)'/%3E%3Cpath d='M130 84a8 8 0 1 0 12 10'/%3E%3Cpath d='M30 128l6 6 12-14'/%3E%3Ccircle cx='90' cy='128' r='3'/%3E%3Ccircle cx='102' cy='118' r='2'/%3E%3Cpath d='M128 138c4-10 16-10 20 0'/%3E%3C/svg%3E");
+  --header: #008069; --header-fg: #fff; --header-sub: rgba(255,255,255,.82);
+  --in: #fff; --out: #d9fdd3;
+  --fg: #111b21; --meta: #667781; --meta-out: #667781;
+  --chip: rgba(255,255,255,.96); --chip-fg: #54656f;
+  --notice: #ffeecd; --notice-fg: #54656f;
+  --link: #027eb5; --tick: #53bdeb;
+  --panel: #fff; --panel-fg: #111b21; --border: #e2e6e9; --hover: rgba(0,0,0,.06);
+  --soft: rgba(0,0,0,.06); --ph: #d5dbd9; --accent: #00a884; --mark: #ffe066; --side: #f0f2f5;
+  --shadow: 0 1px .5px rgba(11,20,26,.13);
+}
+:root[data-theme="dark"] {
+  --bg: #0b141a;
+  --pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23fff' stroke-opacity='.04' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='22' cy='24' r='7'/%3E%3Cpath d='M70 14l8 14H62z'/%3E%3Cpath d='M118 20h16M126 12v16'/%3E%3Cpath d='M14 78c6-8 12 8 18 0s12 8 18 0'/%3E%3Crect x='84' y='64' width='14' height='14' rx='3' transform='rotate(15 91 71)'/%3E%3Cpath d='M130 84a8 8 0 1 0 12 10'/%3E%3Cpath d='M30 128l6 6 12-14'/%3E%3Ccircle cx='90' cy='128' r='3'/%3E%3Ccircle cx='102' cy='118' r='2'/%3E%3Cpath d='M128 138c4-10 16-10 20 0'/%3E%3C/svg%3E");
+  --header: #202c33; --header-fg: #e9edef; --header-sub: #8696a0;
+  --in: #202c33; --out: #005c4b;
+  --fg: #e9edef; --meta: #8696a0; --meta-out: rgba(255,255,255,.6);
+  --chip: #182229; --chip-fg: #8696a0;
+  --notice: #182229; --notice-fg: #ffd279;
+  --link: #53bdeb; --tick: #53bdeb;
+  --panel: #111b21; --panel-fg: #e9edef; --border: #2a3942; --hover: rgba(255,255,255,.08);
+  --soft: rgba(255,255,255,.08); --ph: #2a3942; --accent: #00a884; --mark: #806c00; --side: #0b141a;
+  --shadow: 0 1px .5px rgba(0,0,0,.4);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font: 14.2px/1.38 "Segoe UI", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji";
+  color: var(--fg); background: var(--bg); overflow: hidden;
+}
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--link); }
+svg { display: block; }
+
+/* ---------- Startseite ---------- */
+#start { height: 100%; display: grid; place-items: center; padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom)); background: var(--bg) var(--pat); overflow: auto; }
+.card { background: var(--panel); color: var(--panel-fg); border-radius: 18px; padding: 34px 30px; max-width: 540px; width: 100%; text-align: center; box-shadow: 0 8px 34px rgba(0,0,0,.14); }
+.card .logo { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; }
+.card h1 { font-size: 22px; margin: 0 0 10px; }
+.card p { margin: 10px 0; }
+.card .hint { color: var(--meta); font-size: 13px; }
+.btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 20px 0 14px; }
+.btn { border: 1px solid var(--border); background: var(--panel); border-radius: 24px; padding: 10px 20px; font-weight: 600; }
+.btn:hover { background: var(--hover); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { filter: brightness(1.06); background: var(--accent); }
+.linkbtn { border: 0; background: none; color: var(--link); padding: 6px; margin-top: 6px; }
+
+/* ---------- App ---------- */
+#app { position: relative; height: 100%; display: flex; }
+#chatcol { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; }
+.h-who { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; height: 100%; border: 0; background: none; padding: 0; text-align: left; }
+header { display: flex; align-items: center; gap: 10px; height: calc(60px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 10px 0 14px; background: var(--header); color: var(--header-fg); flex: none; z-index: 5; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: #8696a0; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 15px; flex: none; }
+.h-main { display: block; flex: 1; min-width: 0; }
+.h-title, .h-sub { display: block; }
+.h-title { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-sub { font-size: 12.5px; color: var(--header-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ib { position: relative; width: 40px; height: 40px; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.ib:hover { background: rgba(255,255,255,.14); }
+.ib input[type=date] { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+#searchbar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: var(--panel); color: var(--panel-fg); border-bottom: 1px solid var(--border); flex: none; z-index: 4; }
+#searchbar input { flex: 1; min-width: 0; font: inherit; color: inherit; background: var(--soft); border: 0; border-radius: 18px; padding: 8px 14px; outline: none; }
+#searchbar .cnt { font-size: 12.5px; color: var(--meta); min-width: 64px; text-align: center; }
+#searchbar .ib { width: 34px; height: 34px; }
+#searchbar .ib:hover { background: var(--hover); }
+#scroller { flex: 1; overflow-y: auto; overflow-x: hidden; background: var(--bg) var(--pat); }
+#list { padding: 6px max(10px, 6%) calc(14px + env(safe-area-inset-bottom)); }
+#toBottom { position: absolute; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--panel); color: var(--meta); box-shadow: 0 2px 8px rgba(0,0,0,.25); display: grid; place-items: center; z-index: 4; }
+
+/* ---------- Nachrichten ---------- */
+.day { display: flow-root; }
+.chip { width: fit-content; max-width: 88%; margin: 8px auto; padding: 5px 12px; border-radius: 7.5px; background: var(--chip); color: var(--chip-fg); font-size: 12.5px; box-shadow: var(--shadow); text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; }
+.day > .date { position: sticky; top: 8px; z-index: 3; transition: opacity .3s; }
+#scroller.idle .day > .date.stuck { opacity: 0; pointer-events: none; }   /* schwebendes Datum blendet nach dem Scrollen aus */
+.chip.notice { background: var(--notice); color: var(--notice-fg); }
+.row { display: flex; padding: 1px 0; }
+.row.sys { justify-content: center; }
+.row.out { justify-content: flex-end; }
+.row.first { margin-top: 9px; }
+.bubble { position: relative; min-width: 76px; max-width: min(66%, 640px); padding: 6px 7px 8px 9px; border-radius: 7.5px; background: var(--in); box-shadow: var(--shadow); overflow-wrap: anywhere; }
+.row.out .bubble { background: var(--out); }
+.row.first.in .bubble { border-top-left-radius: 0; }
+.row.first.out .bubble { border-top-right-radius: 0; }
+.row.first .bubble::before { content: ""; position: absolute; top: 0; width: 8px; height: 13px; background: inherit; }
+.row.first.in .bubble::before { left: -8px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.row.first.out .bubble::before { right: -8px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.row.flash .bubble { animation: flash 1.8s ease-out; }
+@keyframes flash { 0%, 35% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+.sender { font-size: 12.8px; font-weight: 600; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.text { white-space: pre-wrap; }
+.text.big1 { font-size: 42px; line-height: 1.15; } .text.big2 { font-size: 36px; line-height: 1.15; } .text.big3 { font-size: 30px; line-height: 1.2; }
+.text .sp { display: inline-block; height: 1px; vertical-align: bottom; }
+.text code { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 13px; background: var(--soft); border-radius: 4px; padding: 0 3px; }
+.text code.blk { display: block; padding: 6px 8px; margin: 2px 0; white-space: pre-wrap; }
+.text .quote { display: block; border-left: 3px solid var(--meta); padding-left: 8px; color: var(--meta); margin: 2px 0; }
+.text .mention { color: var(--link); }
+.meta { position: absolute; right: 7px; bottom: 3px; display: flex; align-items: center; gap: 3px; font-size: 11px; line-height: 15px; color: var(--meta); white-space: nowrap; }
+.row.out .meta { color: var(--meta-out); }
+.meta svg { color: var(--tick); }
+mark { background: var(--mark); color: inherit; border-radius: 2px; }
+.note { font-style: italic; color: var(--meta); display: flex; align-items: center; gap: 6px; }
+
+/* Medien */
+.bubble.media { padding: 3px 3px 3px; max-width: min(336px, 86%); }
+.bubble.media .sender { padding: 3px 6px 0; }
+.bubble.media .text { padding: 4px 6px 5px; }
+.bubble.metaline { padding-bottom: 22px; }
+.m-img, .m-vid { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: var(--ph); }
+.m-img { cursor: zoom-in; }
+.m-img img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity .2s; }
+.m-img.ok img { opacity: 1; }
+.m-vid video { width: 100%; height: 100%; display: block; background: #000; }
+.m-vid .badge { position: absolute; left: 8px; top: 8px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; pointer-events: none; }
+.bubble.over .m-img::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: linear-gradient(transparent, rgba(0,0,0,.5)); pointer-events: none; }
+.bubble.over .meta { color: #fff; right: 10px; bottom: 7px; z-index: 1; }
+.bubble.sticker { background: transparent !important; box-shadow: none; padding: 0 0 24px; }
+.bubble.sticker::before { display: none; }
+.bubble.sticker .sender { background: var(--in); border-radius: 7.5px; padding: 3px 8px; width: fit-content; max-width: 100%; margin-bottom: 4px; box-shadow: var(--shadow); }
+.m-sticker { width: 150px; height: 150px; }
+.m-sticker img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.bubble.sticker .meta { background: var(--in); border-radius: 8px; padding: 2px 7px; right: 0; bottom: 0; box-shadow: var(--shadow); }
+.row.out .bubble.sticker .meta { background: var(--out); }
+
+.bubble.wide { width: 336px; max-width: 86%; }
+.audio { display: flex; align-items: center; gap: 8px; padding: 4px 2px 14px 2px; }
+.a-play { width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; flex: none; }
+.a-mid { flex: 1; min-width: 0; }
+.a-range { width: 100%; margin: 0; accent-color: var(--accent); height: 16px; display: block; }
+.a-time { font-size: 11px; color: var(--meta); margin-top: 1px; }
+.row.out .a-time { color: var(--meta-out); }
+.a-rate { border: 0; border-radius: 12px; background: var(--soft); font-size: 12px; font-weight: 600; padding: 3px 8px; min-width: 40px; flex: none; }
+.a-ic { width: 38px; height: 38px; border-radius: 50%; background: var(--soft); color: var(--meta); display: grid; place-items: center; flex: none; }
+.doc { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 6px; background: var(--soft); text-decoration: none; color: inherit; cursor: pointer; }
+.doc.missing { cursor: default; opacity: .7; }
+.doc-ic { width: 38px; height: 44px; border-radius: 5px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 10px; font-weight: 700; flex: none; letter-spacing: .3px; }
+.doc-ic.round { height: 38px; border-radius: 50%; background: #8696a0; }
+.doc-tx { flex: 1; min-width: 0; }
+.doc-name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.doc-sub { font-size: 12px; color: var(--meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.out .doc-sub { color: var(--meta-out); }
+.doc-dl { color: var(--meta); flex: none; }
+.poll { padding: 2px 2px 14px; }
+.poll-q { font-weight: 600; margin-bottom: 8px; }
+.poll-o { margin-bottom: 8px; }
+.poll-l { display: flex; justify-content: space-between; gap: 10px; }
+.poll-b { height: 6px; border-radius: 3px; background: var(--soft); margin-top: 4px; overflow: hidden; }
+.poll-b i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+
+/* Sterne + Nachrichtenmenü */
+.meta .star { display: flex; color: var(--meta); }
+.meta .star svg { color: inherit; }
+.row.out .meta .star { color: var(--meta-out); }
+.bubble.over .meta .star, .bubble.over .meta .star svg { color: #fff; }
+.more { position: absolute; top: 3px; right: 3px; z-index: 2; width: 26px; height: 22px; border: 0; border-radius: 0 6px 0 12px; padding: 0; display: grid; place-items: center; color: var(--meta); background: var(--in); opacity: 0; transition: opacity .12s; }
+.row.out .more { background: var(--out); }
+.bubble.media .more, .bubble.sticker .more { top: 7px; right: 7px; width: 26px; height: 26px; border-radius: 50%; background: rgba(0,0,0,.4); color: #fff; }
+.bubble:hover .more, .more:focus-visible { opacity: 1; }
+.row.picked { background: rgba(0,168,132,.16); border-radius: 6px; }
+@media (hover: none) {
+  .more { display: none; }
+  .bubble { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+}
+#menuBg { position: fixed; inset: 0; z-index: 44; background: transparent; }
+#menu { position: fixed; z-index: 45; min-width: 220px; padding: 6px 0; border-radius: 12px; background: var(--panel); color: var(--panel-fg); box-shadow: 0 6px 28px rgba(0,0,0,.28); }
+#menu button { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; background: none; padding: 11px 20px; text-align: left; font-size: 14.5px; }
+#menu button svg { color: var(--meta); flex: none; }
+#menu button:hover, #menu button:focus-visible { background: var(--hover); outline: none; }
+#menu button:focus { outline: none; }
+@media (hover: none) and (max-width: 640px) {
+  #menuBg { background: rgba(0,0,0,.35); }
+  #menu { left: 10px !important; right: 10px; top: auto !important; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 8px 0; border-radius: 16px; }
+  #menu button { padding: 15px 22px; font-size: 16px; }
+}
+.s-item .l-main { align-items: flex-start; }
+.s-thumb { width: 52px; height: 52px; border-radius: 6px; background: var(--ph); overflow: hidden; flex: none; }
+.s-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.s-text { margin-top: 3px; white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.i-rowbtn .ic { color: var(--meta); display: flex; }
+.btn.subtle { border: 0; background: none; color: var(--meta); font-weight: 400; font-size: 13px; padding: 6px 10px; }
+
+/* ---------- Overlays ---------- */
+#drop { position: fixed; inset: 0; z-index: 60; display: none; place-items: center; background: rgba(0,168,132,.88); color: #fff; font-size: 22px; font-weight: 600; pointer-events: none; }
+body.drag #drop { display: grid; }
+#busy { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: rgba(0,0,0,.45); color: #fff; font-size: 16px; }
+#busy .spin { width: 38px; height: 38px; margin: 0 auto 12px; border: 4px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 80; max-width: min(90vw, 560px); background: #323739; color: #fff; padding: 12px 18px; border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
+#dlg { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: rgba(0,0,0,.5); padding: 16px; }
+.dlg-box { background: var(--panel); color: var(--panel-fg); border-radius: 14px; width: 100%; max-width: 400px; max-height: 84vh; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+.dlg-box h2 { font-size: 18px; margin: 0; padding: 20px 22px 4px; }
+.dlg-box p { margin: 0; padding: 0 22px 12px; color: var(--meta); font-size: 13px; }
+.dlg-list { overflow-y: auto; padding: 0 10px 12px; }
+.dlg-item { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; text-align: left; padding: 9px 12px; border-radius: 10px; }
+.dlg-item:hover { background: var(--hover); }
+.dlg-item.sel { background: var(--soft); }
+.dlg-item .avatar { width: 36px; height: 36px; font-size: 13px; }
+.dlg-item small { color: var(--meta); display: block; }
+#lb { position: fixed; inset: 0; z-index: 50; background: rgba(8,12,15,.95); color: #fff; display: flex; flex-direction: column; }
+.lb-top { display: flex; align-items: center; gap: 6px; padding: calc(8px + env(safe-area-inset-top)) 10px 8px 18px; flex: none; }
+.lb-cap { flex: 1; min-width: 0; }
+.lb-cap b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-cap span { font-size: 12.5px; opacity: .75; }
+.lb-mid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative; padding: 0 56px 8px; }
+.lb-mid img, .lb-mid video { max-width: 100%; max-height: 100%; object-fit: contain; outline: none; }
+.lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; display: grid; place-items: center; }
+.lb-nav:hover { background: rgba(255,255,255,.26); }
+.lb-nav:disabled { opacity: .25; cursor: default; }
+#lbPrev { left: 8px; } #lbNext { right: 8px; }
+.lb-text { flex: none; text-align: center; padding: 4px 20px 16px; max-height: 22vh; overflow: auto; white-space: pre-wrap; }
+/* ---------- Chat-Info (rechte Spalte): Profil, Übersicht, Medien / Doks / Links / Audio ---------- */
+#info { width: 420px; max-width: 100%; flex: none; height: 100%; display: flex; flex-direction: column; background: var(--side); color: var(--panel-fg); border-left: 1px solid var(--border); z-index: 6; }
+.i-head { display: flex; align-items: center; gap: 4px; height: calc(60px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 8px 0; background: var(--panel); border-bottom: 1px solid var(--border); flex: none; font-size: 16px; font-weight: 600; }
+.i-head span { flex: 1; padding-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.i-head .ib:hover, .l-item .ib:hover { background: var(--hover); }
+#iTabs { display: flex; background: var(--panel); border-bottom: 1px solid var(--border); flex: none; }
+.tab { flex: 1; border: 0; border-bottom: 3px solid transparent; background: none; padding: 12px 2px 9px; font-size: 13px; font-weight: 600; color: var(--meta); white-space: nowrap; }
+.tab small { font-weight: 400; margin-left: 4px; opacity: .85; }
+.tab.on { color: var(--accent); border-bottom-color: var(--accent); }
+#iBody { flex: 1; overflow-y: auto; overflow-x: hidden; }
+.i-card { background: var(--panel); margin-bottom: 10px; padding: 14px 20px; box-shadow: var(--shadow); }
+.i-profile { text-align: center; padding: 28px 20px 22px; }
+.i-profile .avatar { width: 120px; height: 120px; font-size: 44px; margin: 0 auto 14px; }
+.i-profile .avatar svg { width: 64px; height: 64px; }
+.i-name { font-size: 22px; overflow-wrap: anywhere; }
+.i-sub { color: var(--meta); margin-top: 4px; font-size: 15px; }
+.i-rowbtn { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; padding: 2px 0; text-align: left; font-size: 14.5px; }
+.i-rowbtn span:first-child { flex: 1; }
+.i-rowbtn .n, .i-rowbtn svg { color: var(--meta); }
+.i-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+.i-strip .cell { border-radius: 8px; }
+.i-h { font-size: 13px; color: var(--meta); margin-bottom: 6px; }
+.i-stat { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--border); background: none; text-align: left; }
+.i-stat:last-child { border-bottom: 0; }
+.i-stat b { font-weight: 600; white-space: nowrap; }
+button.i-stat:hover, .i-rowbtn:hover { color: var(--accent); }
+.i-person { display: flex; align-items: center; gap: 12px; padding: 7px 0; }
+.i-person .avatar { width: 38px; height: 38px; font-size: 13px; }
+.i-person small { display: block; color: var(--meta); }
+.i-empty { padding: 60px 24px; text-align: center; color: var(--meta); }
+.g-month { padding: 14px 16px 8px; font-size: 13px; font-weight: 600; color: var(--meta); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 0 3px; }
+.cell { position: relative; display: block; width: 100%; aspect-ratio: 1; border: 0; padding: 0; background: var(--ph); overflow: hidden; cursor: pointer; }
+.cell img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity .2s; }
+.cell.ok img { opacity: 1; }
+.cell-b { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 4px; display: flex; align-items: center; gap: 4px; color: #fff; font-size: 11px; font-weight: 600; background: linear-gradient(transparent, rgba(0,0,0,.6)); pointer-events: none; }
+.cell.fail::after { content: "▶"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--meta); font-size: 22px; }
+.i-list { background: var(--panel); }
+.l-item { display: flex; align-items: center; gap: 2px; padding-right: 6px; border-bottom: 1px solid var(--border); }
+.l-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 10px 6px 10px 16px; color: inherit; text-decoration: none; cursor: pointer; }
+.l-main:hover { background: var(--hover); }
+.l-main.col { display: block; cursor: default; }
+.l-main.col:hover { background: none; }
+.l-main .audio { padding: 6px 0 0; }
+.l-item .ib { color: var(--meta); }
+.link-url { color: var(--link); }
+.doc.call { cursor: default; min-width: 220px; background: none; padding: 4px 4px 2px; }
+.doc.call .doc-ic { background: var(--accent); }
+.doc.call.missed .doc-ic { background: #e5484d; }
+@media (max-width: 900px) { #info { position: absolute; inset: 0; width: 100%; border: 0; z-index: 20; } }
+@media (max-width: 640px) {
+  .bubble { max-width: 86%; }
+  #list { padding-left: 12px; padding-right: 12px; }
+  .lb-mid { padding: 0 6px 8px; }
+  .lb-nav { background: rgba(0,0,0,.4); }
+}
+@media (max-width: 480px) {
+  header { gap: 2px; padding: env(safe-area-inset-top) 4px 0 10px; }
+  header .avatar { width: 36px; height: 36px; }
+  header .ib { width: 34px; height: 34px; }
+  header .ib svg { width: 20px; height: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div id="start">
+  <div class="card">
+    <div class="logo"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/><path d="M9 10h6M9 13.5h4"/></svg></div>
+    <h1>Chat-Viewer für WhatsApp-Exporte</h1>
+    <p>Zieh deinen exportierten Chat einfach in dieses Fenster – als <b>ZIP-Datei</b>, als <b>Ordner</b> oder als <b>.txt-Datei zusammen mit den Medien</b>.</p>
+    <div class="btns">
+      <button class="btn primary" id="bFiles">ZIP / Dateien auswählen</button>
+      <button class="btn" id="bDir">Ordner auswählen</button>
+    </div>
+    <p class="hint">So exportierst du: Chat in WhatsApp öffnen → oben auf den Namen bzw. ⋮ tippen → <i>Chat exportieren</i> → <i>Medien einbeziehen</i>.</p>
+    <p class="hint">🔒 Alles bleibt auf deinem Gerät – es wird nichts hochgeladen. Der zuletzt geöffnete Chat wird nur hier im Browser gespeichert und öffnet sich beim nächsten Mal von selbst.</p>
+    <button class="linkbtn" id="bBack" hidden>← Zurück zum Chat</button>
+    <div><button class="btn subtle" id="bForget" hidden>Gespeicherten Chat von diesem Gerät entfernen</button></div>
+  </div>
+</div>
+
+<div id="app" hidden>
+ <div id="chatcol">
+  <header>
+    <button class="h-who" id="hWho" title="Chat-Info anzeigen: Medien, Links und Doks">
+      <span class="avatar" id="hAvatar"></span>
+      <span class="h-main"><span class="h-title" id="hTitle"></span><span class="h-sub" id="hSub"></span></span>
+    </button>
+    <button class="ib" id="bSearch" title="Suchen (Strg+F)"></button>
+    <button class="ib" id="bDate" title="Zu Datum springen"><input type="date" id="dateIn" tabindex="-1" aria-label="Datum"></button>
+    <button class="ib" id="bMe" title="Wer bin ich?"></button>
+    <button class="ib" id="bTheme" title="Hell / Dunkel"></button>
+    <button class="ib" id="bOpen" title="Anderen Chat öffnen"></button>
+  </header>
+  <div id="searchbar" hidden>
+    <input id="q" type="search" placeholder="Im Chat suchen …" autocomplete="off">
+    <span class="cnt" id="qCnt"></span>
+    <button class="ib" id="qUp" title="Älterer Treffer"></button>
+    <button class="ib" id="qDown" title="Neuerer Treffer"></button>
+    <button class="ib" id="qClose" title="Suche schließen"></button>
+  </div>
+  <main id="scroller"><div id="list"></div></main>
+  <button id="toBottom" title="Zum Ende" hidden></button>
+ </div>
+ <aside id="info" hidden>
+  <div class="i-head"><button class="ib" id="iBack" title="Zurück" hidden></button><span id="iTitle"></span><button class="ib" id="iClose" title="Schließen (Esc)"></button></div>
+  <div id="iTabs" hidden></div>
+  <div id="iBody"></div>
+ </aside>
+</div>
+
+<div id="lb" hidden>
+  <div class="lb-top">
+    <div class="lb-cap"><b id="lbWho"></b><span id="lbWhen"></span></div>
+    <button class="ib" id="lbStar" title="Mit Stern markieren"></button>
+    <button class="ib" id="lbGo" title="Im Chat anzeigen"></button>
+    <button class="ib" id="lbDl" title="Herunterladen"></button>
+    <button class="ib" id="lbClose" title="Schließen (Esc)"></button>
+  </div>
+  <div class="lb-mid">
+    <button class="lb-nav" id="lbPrev" title="Vorheriges Bild"></button>
+    <img id="lbImg" alt="">
+    <video id="lbVid" controls playsinline hidden></video>
+    <button class="lb-nav" id="lbNext" title="Nächstes Bild"></button>
+  </div>
+  <div class="lb-text" id="lbText"></div>
+</div>
+
+<div id="dlg" hidden></div>
+<div id="menuBg" hidden></div>
+<div id="menu" role="menu" hidden></div>
+<div id="drop">Hier ablegen, um den Chat zu öffnen</div>
+<div id="busy" hidden><div><div class="spin"></div>Chat wird geladen …</div></div>
+<div id="toast" hidden></div>
+<input type="file" id="pickFiles" multiple hidden>
+<input type="file" id="pickDir" webkitdirectory hidden>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   Hilfsfunktionen
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+const svg = (d, size = 22, sw = 2) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICON = {
+  search: svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>'),
+  cal: svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+  user: svg('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.500 2 7.500 6"/>'),
+  moon: svg('<path d="M20 14.5A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>'),
+  sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/>'),
+  folder: svg('<path d="M3.500 7a2 2 0 0 1 2-2h4l2 2.500h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>'),
+  x: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
+  up: svg('<path d="M6 15l6-6 6 6"/>'),
+  down: svg('<path d="M6 9l6 6 6-6"/>'),
+  left: svg('<path d="M15 6l-6 6 6 6"/>'),
+  right: svg('<path d="M9 6l6 6-6 6"/>'),
+  dl: svg('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'),
+  play: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.500v13a1 1 0 0 0 1.500.900l10.500-6.500a1 1 0 0 0 0-1.800L9.500 4.600A1 1 0 0 0 8 5.500z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="6.500" y="5" width="4" height="14" rx="1"/><rect x="13.500" y="5" width="4" height="14" rx="1"/></svg>',
+  mic: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>', 20),
+  note: svg('<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>', 20),
+  pin: svg('<path d="M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>', 20),
+  ban: svg('<circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/>', 16),
+  cam: svg('<path d="M4 8.500a2 2 0 0 1 2-2h2l1.500-2h5l1.500 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.500" r="3.500"/>', 16),
+  group: svg('<circle cx="9" cy="9" r="3.200"/><path d="M3 19c.700-3.200 3-4.800 6-4.800s5.300 1.600 6 4.800"/><circle cx="17" cy="8" r="2.500"/><path d="M16.500 13.200c2.300.200 4 1.500 4.500 4"/>', 24, 1.800),
+  phone: svg('<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>', 20),
+  video: svg('<rect x="3" y="6.5" width="12" height="11" rx="2.5"/><path d="M15 10.5l5.5-3v9l-5.5-3z"/>', 20),
+  link: svg('<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3A4.5 4.5 0 0 0 13 4.600l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.400l1-1"/>', 20),
+  chat: svg('<path d="M20 11.5a8 8 0 0 1-11.800 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/><path d="M12.5 8.500l3 3-3 3M15.500 11.500h-7"/>', 20),
+  back: svg('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
+  star: svg('<path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.35 1.05 6.15L12 16.9l-5.5 2.9 1.05-6.15L3.1 9.3l6.15-.9z"/>', 20, 1.8),
+  starOn: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.35 1.05 6.15L12 16.9l-5.5 2.9 1.05-6.15L3.1 9.3l6.15-.9z"/></svg>',
+  starOff: svg('<path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.35 1.05 6.15L12 16.9l-5.5 2.9 1.05-6.15L3.1 9.3l6.15-.9z"/><path d="M4 4l16 16"/>', 20, 1.8),
+  starS: '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.35 1.05 6.15L12 16.9l-5.5 2.9 1.05-6.15L3.1 9.3l6.15-.9z"/></svg>',
+  copy: svg('<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>', 20),
+  chev: svg('<path d="M7 10l5 5 5-5"/>', 18),
+  ticks: '<svg viewBox="0 0 18 11" width="17" height="11" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.800L4.200 9l6.300-7.500"/><path d="M8.300 8.200L9.100 9l6.400-7.500"/></svg>',
+};
+
+const MIME = {
+  jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', bmp: 'image/bmp', avif: 'image/avif', heic: 'image/heic',
+  mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', '3gp': 'video/3gpp', mkv: 'video/x-matroska',
+  opus: 'audio/ogg', ogg: 'audio/ogg', oga: 'audio/ogg', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', amr: 'audio/amr', flac: 'audio/flac', weba: 'audio/webm',
+  pdf: 'application/pdf', txt: 'text/plain', vcf: 'text/vcard', csv: 'text/csv', zip: 'application/zip',
+  doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+};
+const extOf = name => { const k = name.lastIndexOf('.'); return k < 0 ? '' : name.slice(k + 1).toLowerCase(); };
+const mimeOf = name => MIME[extOf(name)] || 'application/octet-stream';
+const IMG_EXT = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'avif'];
+const VID_EXT = ['mp4', 'm4v', 'mov', 'webm', '3gp', 'mkv'];
+const AUD_EXT = ['opus', 'ogg', 'oga', 'mp3', 'm4a', 'aac', 'wav', 'amr', 'flac', 'weba'];
+
+function mediaKind(name) {
+  const ext = extOf(name), up = name.toUpperCase();
+  if (ext === 'webp' && /(^|-)(STK|STICKER)-/.test(up)) return 'sticker';
+  if (VID_EXT.includes(ext)) return /(^|-)GIF-/.test(up) ? 'gif' : 'video';
+  if (IMG_EXT.includes(ext)) return 'image';
+  if (AUD_EXT.includes(ext)) return 'audio';
+  if (ext === 'vcf') return 'contact';
+  return 'doc';
+}
+function fmtBytes(n) {
+  if (!(n >= 0)) return '';
+  const u = ['B', 'kB', 'MB', 'GB']; let i = 0;
+  while (n >= 1000 && i < u.length - 1) { n /= 1000; i++; }
+  return n.toLocaleString('de-DE', { maximumFractionDigits: i ? 1 : 0 }) + ' ' + u[i];
+}
+const fmtDur = s => isFinite(s) ? Math.floor(s / 60) + ':' + pad(Math.floor(s % 60)) : '–:––';
+const prettyName = n => n.replace(/^\d{8}-(?!WA)/, '');   // iOS stellt Dokumenten eine laufende Nummer voran
+
+/* =====================================================================
+   Dateiquellen: ZIP (ohne Bibliothek) oder lose Dateien
+   ===================================================================== */
+class FileSet {
+  constructor() { this.map = new Map(); }
+  static key(name) { return name.split(/[\\/]/).pop().normalize('NFC').toLowerCase(); }
+  add(name, size, getBlob) {
+    const base = name.split(/[\\/]/).pop();
+    if (!base || base.startsWith('._')) return;
+    const k = FileSet.key(name);
+    if (this.map.has(k)) return;
+    this.map.set(k, {
+      name: base, size, _b: null, _u: null,
+      fresh() { return getBlob(mimeOf(base)); },                         // ohne Zwischenspeicher (für Vorschaubilder)
+      blob() { return this._b || (this._b = getBlob(mimeOf(base))); },
+      url() { return this._u || (this._u = this.blob().then(b => URL.createObjectURL(b))); },
+    });
+  }
+  get(name) { return this.map.get(FileSet.key(name)) || null; }
+  dispose() { for (const e of this.map.values()) if (e._u) e._u.then(u => URL.revokeObjectURL(u), () => {}); }
+}
+
+const utf8Strict = new TextDecoder('utf-8', { fatal: true });
+const latin1 = new TextDecoder('windows-1252');
+const decodeName = bytes => { try { return utf8Strict.decode(bytes); } catch { return latin1.decode(bytes); } };
+
+// Liest nur das Inhaltsverzeichnis der ZIP – die Medien selbst werden erst beim Anzeigen entpackt.
+async function readZip(file) {
+  const tailLen = Math.min(file.size, 66000);
+  const tail = new DataView(await file.slice(file.size - tailLen).arrayBuffer());
+  let p = -1;
+  for (let i = tail.byteLength - 22; i >= 0; i--) if (tail.getUint32(i, true) === 0x06054b50) { p = i; break; }
+  if (p < 0) throw new Error('Das ist keine gültige ZIP-Datei.');
+  let cdSize = tail.getUint32(p + 12, true), cdOff = tail.getUint32(p + 16, true);
+  if (cdOff === 0xffffffff || cdSize === 0xffffffff || tail.getUint16(p + 10, true) === 0xffff) {   // ZIP64
+    const lp = p - 20;
+    if (lp >= 0 && tail.getUint32(lp, true) === 0x07064b50) {
+      const off64 = Number(tail.getBigUint64(lp + 8, true));
+      const e = new DataView(await file.slice(off64, off64 + 56).arrayBuffer());
+      if (e.byteLength >= 56 && e.getUint32(0, true) === 0x06064b50) {
+        cdSize = Number(e.getBigUint64(40, true)); cdOff = Number(e.getBigUint64(48, true));
+      }
+    }
+  }
+  const buf = await file.slice(cdOff, cdOff + cdSize).arrayBuffer();
+  const cd = new DataView(buf), bytes = new Uint8Array(buf), out = [];
+  let o = 0;
+  while (o + 46 <= cd.byteLength && cd.getUint32(o, true) === 0x02014b50) {
+    const flags = cd.getUint16(o + 8, true), method = cd.getUint16(o + 10, true);
+    let csize = cd.getUint32(o + 20, true), usize = cd.getUint32(o + 24, true), lho = cd.getUint32(o + 42, true);
+    const nlen = cd.getUint16(o + 28, true), xlen = cd.getUint16(o + 30, true), clen = cd.getUint16(o + 32, true);
+    const name = decodeName(bytes.subarray(o + 46, o + 46 + nlen));
+    let x = o + 46 + nlen; const xend = x + xlen;
+    while (x + 4 <= xend) {
+      const id = cd.getUint16(x, true), sz = cd.getUint16(x + 2, true);
+      if (id === 1) {
+        let q = x + 4;
+        if (usize === 0xffffffff) { usize = Number(cd.getBigUint64(q, true)); q += 8; }
+        if (csize === 0xffffffff) { csize = Number(cd.getBigUint64(q, true)); q += 8; }
+        if (lho === 0xffffffff) { lho = Number(cd.getBigUint64(q, true)); q += 8; }
+      }
+      x += 4 + sz;
+    }
+    o += 46 + nlen + xlen + clen;
+    if (name.endsWith('/') || name.startsWith('__MACOSX/')) continue;
+    out.push({ name, method, csize, usize, lho, encrypted: !!(flags & 1) });
+  }
+  return out;
+}
+async function zipBlob(file, e, mime) {
+  if (e.encrypted) throw new Error('Die ZIP-Datei ist passwortgeschützt.');
+  const lh = new DataView(await file.slice(e.lho, e.lho + 30).arrayBuffer());
+  if (lh.byteLength < 30 || lh.getUint32(0, true) !== 0x04034b50) throw new Error('ZIP-Datei ist beschädigt.');
+  const start = e.lho + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
+  if (e.method === 0) return file.slice(start, start + e.csize, mime);
+  if (e.method === 8) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('Dieser Browser kann ZIP-Dateien nicht entpacken – bitte ZIP vorher entpacken und den Ordner öffnen.');
+    const stream = file.slice(start, start + e.csize).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    const blob = await new Response(stream).blob();
+    return blob.slice(0, blob.size, mime);
+  }
+  throw new Error('Nicht unterstützte ZIP-Kompression.');
+}
+
+/* =====================================================================
+   Parser für die exportierte Textdatei (Android + iPhone, DE/EN u. a.)
+   ===================================================================== */
+const DATE = String.raw`(\d{1,4})([./\-])(\d{1,2})\2(\d{1,4})`;
+const TIME = String.raw`(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?(?:\s*([AaPp])\.?\s?[Mm]\.?|\s*(vorm\.|nachm\.))?`;
+const RE_IOS = new RegExp(String.raw`^\[${DATE},?\s+${TIME}\]\s?(.*)$`);
+const RE_AND = new RegExp(String.raw`^${DATE},?\s+${TIME}\s[-–]\s(.*)$`);
+const IOS_ATT = /<[^<>:\n]{2,30}:\s*([^<>\n]+\.[A-Za-z0-9]{1,5})>/;
+const AND_ATT = /^(.+\.[A-Za-z0-9]{1,5}) \(([^()]{3,40})\)$/;
+const ATT_WORDS = /^(Datei angehängt|file attached|archivo adjunto|fichier joint|file allegato|arquivo anexado|ficheiro anexado|bestand bijgevoegd|dosya ekli)$/i;
+const WA_NAME = /^(IMG|VID|PTT|AUD|STK|DOC)-\d{8}-WA\d+\./i;
+const EDITED_RE = /\s*<(Diese Nachricht wurde bearbeitet|This message was edited)\.?>\s*$/i;
+const DELETED_RE = /^(Diese Nachricht wurde( von .{1,60})? gelöscht|Du hast diese Nachricht gelöscht|This message was deleted( by .{1,60})?|You deleted this message)\.?$/i;
+const OMIT_IOS = /(Bild|Video|Audio|Sticker|GIF|Dokument|Kontaktkarte|image|video|audio|sticker|document|Contact card)\s(weggelassen|ausgelassen|omitted)$/i;
+const OMIT_AND = /^<[^<>\n]{3,60}>$/;
+const LOC_RE = /^(?:[^\n:]{1,30}:\s*)?(https?:\/\/maps\.google\.com\/\?q=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?))$/;
+const POLL_RE = /^(UMFRAGE|POLL|SONDAGE|ENCUESTA|SONDAGGIO|ENQUETE|PEILING):\s*\n/i;
+const ENC_RE = /Ende-zu-Ende|end-to-end/i;
+const CALL_RE = /^(Verpasster |Stummgeschalteter |Missed |Silenced )?(Sprachanruf|Videoanruf|Gruppenanruf|voice call|video call)\.?\s*(.*)$/i;
+const OMIT_KIND = { bild: 'image', image: 'image', video: 'video', audio: 'audio', sticker: 'sticker', gif: 'gif', dokument: 'doc', document: 'doc', kontaktkarte: 'contact', 'contact card': 'contact' };
+
+function parseChat(text, set) {
+  const raw = []; let cur = null, mode = null;
+  for (const line of text.split(/\r?\n/)) {
+    const clean = line.replace(/^[‎‏‪-‮﻿]+/, '');
+    let m = null, ios = false;
+    if (mode !== 'and' && (m = RE_IOS.exec(clean))) ios = true;
+    else if (mode !== 'ios') m = RE_AND.exec(clean);
+    if (m && +m[5] < 24 && +m[6] < 60) {
+      mode = ios ? 'ios' : 'and';
+      const ap = m[8] ? m[8].toLowerCase() : m[9] ? (m[9][0] === 'v' ? 'a' : 'p') : '';
+      cur = { d: [+m[1], +m[3], +m[4]], y4: m[1].length === 4, sep: m[2], h: +m[5], mi: +m[6], s: +(m[7] || 0), ap, rest: m[10], ios };
+      raw.push(cur);
+    } else if (cur) cur.rest += '\n' + line;
+  }
+  const ord = dateOrder(raw);
+  const msgs = raw.map(r => classify(r, ord, set));
+  return { msgs, ios: mode === 'ios' };
+}
+
+// Tag.Monat oder Monat/Tag? Wird aus dem gesamten Verlauf ermittelt.
+function dateOrder(raw) {
+  if (!raw.length) return 'dmy';
+  if (raw[0].y4) return 'ymd';
+  let aBig = false, bBig = false;
+  for (const r of raw) { if (r.d[0] > 12) aBig = true; if (r.d[1] > 12) bBig = true; }
+  if (aBig !== bBig) return aBig ? 'dmy' : 'mdy';
+  if (raw[0].sep === '.') return 'dmy';
+  const jumps = o => { let v = 0, prev = 0; for (const r of raw) { const k = r.d[2] * 10000 + (o === 'dmy' ? r.d[1] * 100 + r.d[0] : r.d[0] * 100 + r.d[1]); if (k < prev) v++; prev = k; } return v; };
+  return jumps('mdy') < jumps('dmy') ? 'mdy' : 'dmy';
+}
+
+function classify(r, ord, set) {
+  let [y, mo, da] = ord === 'ymd' ? r.d : ord === 'dmy' ? [r.d[2], r.d[1], r.d[0]] : [r.d[2], r.d[0], r.d[1]];
+  if (y < 100) y += 2000;
+  let h = r.h; if (r.ap === 'p' && h < 12) h += 12; if (r.ap === 'a' && h === 12) h = 0;
+  const m = { ts: new Date(y, mo - 1, da, h, r.mi, r.s), day: `${y}-${pad(mo)}-${pad(da)}`, time: `${pad(h)}:${pad(r.mi)}`, sender: null, kind: 'text', text: '', edited: false };
+
+  let sender = null, body = r.rest;
+  const nl0 = r.rest.indexOf('\n'), head = nl0 < 0 ? r.rest : r.rest.slice(0, nl0), k = head.indexOf(': ');
+  if (k > 0 && k <= 80) { sender = head.slice(0, k); body = r.rest.slice(k + 2); }
+  else if (head.length > 1 && head.length <= 81 && head.endsWith(':')) { sender = head.slice(0, -1); body = nl0 < 0 ? '' : r.rest.slice(nl0 + 1); }   // Nachricht ohne Text
+  const marked = /^[‎‏]/.test(body) || (sender === null && /^[‎‏]/.test(r.rest));
+  let text = body.replace(/‎/g, '');
+  if (sender === null) { m.kind = 'system'; m.text = text.trim(); return m; }
+  m.sender = sender.replace(/[‎‏‪-‮⁦-⁩]/g, '').trim();
+
+  const ed = EDITED_RE.exec(text);
+  if (ed) { m.edited = true; text = text.slice(0, ed.index); }
+
+  // Anhang?
+  let fname = null, caption = '';
+  if (r.ios) {
+    const a = IOS_ATT.exec(text);
+    if (a) { fname = a[1].trim(); caption = (text.slice(0, a.index) + ' ' + text.slice(a.index + a[0].length)).trim(); }
+  } else {
+    const nl = text.indexOf('\n'), first = (nl < 0 ? text : text.slice(0, nl)).trim();
+    const a = AND_ATT.exec(first);
+    if (a && (ATT_WORDS.test(a[2]) || set.get(a[1]) || WA_NAME.test(a[1]))) { fname = a[1].trim(); caption = nl < 0 ? '' : text.slice(nl + 1).trim(); }
+  }
+  if (fname) {
+    m.kind = 'media'; m.fileName = fname; m.entry = set.get(fname); m.media = mediaKind(fname); m.text = caption;
+    return m;
+  }
+
+  const t = text.trim();
+  if (r.ios && marked) {
+    const om = OMIT_IOS.exec(t);
+    if (om) { m.kind = 'omitted'; m.media = OMIT_KIND[om[1].toLowerCase()] || 'doc'; m.text = t; return m; }
+  } else if (!r.ios && OMIT_AND.test(t) && t.includes(' ')) { m.kind = 'omitted'; m.media = 'any'; m.text = t.slice(1, -1); return m; }
+  if (DELETED_RE.test(t)) { m.kind = 'deleted'; m.text = t; m.byMe = /^(Du hast|You deleted)/i.test(t); return m; }
+  const loc = LOC_RE.exec(t);
+  if (loc) { m.kind = 'location'; m.url = loc[1]; m.lat = +loc[2]; m.lon = +loc[3]; m.text = ''; return m; }
+  if (POLL_RE.test(t)) {
+    const lines = t.split('\n').map(s => s.trim()).filter(Boolean);
+    const opts = lines.slice(2).map(l => /^[^:]{1,12}:\s*(.*?)\s*\((\d+)[^)]*\)$/.exec(l)).filter(Boolean).map(o => ({ label: o[1], votes: +o[2] }));
+    if (lines.length >= 2 && opts.length) { m.kind = 'poll'; m.question = lines[1]; m.options = opts; m.text = lines[1] + '\n' + opts.map(o => o.label).join('\n'); return m; }
+  }
+  if (r.ios && marked) {
+    const c = CALL_RE.exec(t);
+    if (c) {   // Anrufe stehen beim iPhone als Zeile im Export, z. B. "Sprachanruf. 12 Min."
+      m.kind = 'call'; m.video = /video/i.test(c[2]); m.missed = /^(Verpasst|Missed)/i.test(c[1] || '');
+      m.label = (c[1] || '') + c[2]; m.detail = /tippen|tap /i.test(c[3]) ? '' : c[3];
+      return m;
+    }
+    m.kind = 'system'; m.sysSender = m.sender; m.sender = null; m.text = t; return m;   // z. B. "… hat die Gruppe erstellt"
+  }
+  m.text = text.replace(/^\n+|\s+$/g, '');
+  if (!m.text) m.kind = 'empty';
+  return m;
+}
+
+/* =====================================================================
+   Textformatierung (*fett*, _kursiv_, ~durchgestrichen~, `Code`, Links …)
+   ===================================================================== */
+const URL_RE = /\b(?:https?:\/\/|www\.)[^\s<>"]+/gi;
+function splitUrl(u) {      // Satzzeichen am Ende gehören nicht zum Link
+  let tail = '';
+  while (/[.,;:!?'»)\]}…]$/.test(u) && !(u.endsWith(')') && u.includes('('))) { tail = u.slice(-1) + tail; u = u.slice(0, -1); }
+  return { url: u, tail, href: /^www\./i.test(u) ? 'https://' + u : u };
+}
+function fmt(raw) {
+  const stash = [];
+  const keep = html => '' + (stash.push(html) - 1) + '';
+  let t = raw.replace(/[]/g, '');
+  t = t.replace(/```([\s\S]+?)```/g, (_, c) => keep('<code class="blk">' + esc(c.replace(/^\n+|\n+$/g, '')) + '</code>'));
+  t = t.replace(/`([^`\n]+)`/g, (_, c) => keep('<code>' + esc(c) + '</code>'));
+  t = t.replace(URL_RE, u => {
+    const s = splitUrl(u);
+    return keep('<a href="' + esc(s.href) + '" target="_blank" rel="noopener noreferrer">' + esc(s.url) + '</a>') + s.tail;
+  });
+  t = t.replace(/@⁨([^⁩\n]+)⁩/g, (_, n) => keep('<span class="mention">@' + esc(n) + '</span>'));
+  let h = esc(t);
+  h = h.replace(/(^|[^\p{L}\p{N}*])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![\p{L}\p{N}*])/gu, '$1<b>$2</b>');
+  h = h.replace(/(^|[^\p{L}\p{N}_])_(?=\S)([^_\n]+?)(?<=\S)_(?![\p{L}\p{N}_])/gu, '$1<i>$2</i>');
+  h = h.replace(/(^|[^\p{L}\p{N}~])~(?=\S)([^~\n]+?)(?<=\S)~(?![\p{L}\p{N}~])/gu, '$1<s>$2</s>');
+  const lines = h.split('\n');
+  let out = '';
+  lines.forEach((l, i) => {
+    const quote = l.startsWith('&gt; ');
+    out += quote ? '<span class="quote">' + l.slice(5) + '</span>' : l.replace(/^[-*] (?=\S)/, '• ');
+    if (i < lines.length - 1 && !quote) out += '\n';
+  });
+  return out.replace(/(\d+)/g, (_, i) => stash[+i]);
+}
+const EMOJI_ONLY = /^(?:[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}‍️⃣\u{E0020}-\u{E007F}]|\s)+$/u;
+function emojiCount(s) {
+  if (!s || s.length > 40 || !EMOJI_ONLY.test(s)) return 0;
+  if (typeof Intl === 'undefined' || !Intl.Segmenter) return 0;
+  let n = 0; for (const _ of new Intl.Segmenter().segment(s.replace(/\s/g, ''))) n++;
+  return n;
+}
+function highlight(root, term) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [], lt = term.toLowerCase();
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const n of nodes) {
+    const s = n.nodeValue, ls = s.toLowerCase(); let idx = ls.indexOf(lt), pos = 0;
+    if (idx < 0 || ls.length !== s.length) continue;
+    const frag = document.createDocumentFragment();
+    while (idx >= 0) {
+      frag.append(s.slice(pos, idx)); frag.append(el('mark', '', s.slice(idx, idx + lt.length)));
+      pos = idx + lt.length; idx = ls.indexOf(lt, pos);
+    }
+    frag.append(s.slice(pos)); n.replaceWith(frag);
+  }
+}
+
+/* =====================================================================
+   Zustand + Anzeige
+   ===================================================================== */
+const scroller = $('#scroller'), list = $('#list');
+const S = { stars: new Set(), msgs: [], set: null, me: null, group: false, parts: [], title: '', key: '', first: 0, last: 0, stick: true, term: '', hits: [], hit: -1, gallery: [], docs: [], audios: [], links: null, alt: '', gen: 0, colors: new Map(), loaded: false };
+const rowMap = new Map();
+const ratios = new Map();           // gemerkte Seitenverhältnisse, damit nichts springt
+const COLORS = ['#e542a3', '#1fa855', '#3b82f6', '#f97316', '#a855f7', '#0ea5b7', '#ef4444', '#b88a00', '#14b8a6', '#6366f1', '#d9488b', '#65a30d'];
+const CHUNK = 80, MAXROWS = 700, EDGE = 1600;
+let playing = null;
+
+// Medien werden erst geladen, wenn sie in die Nähe des sichtbaren Bereichs kommen.
+const lazyFns = new WeakMap();
+const makeIO = (root, margin) => {
+  const obs = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) {
+      const fn = lazyFns.get(e.target); obs.unobserve(e.target);
+      if (fn) { lazyFns.delete(e.target); e.target.removeAttribute('data-lazy'); fn(); }
+    }
+  }, { root, rootMargin: margin });
+  return obs;
+};
+const io = makeIO(scroller, '900px 0px'), ioPanel = makeIO($('#iBody'), '500px 0px');
+const lazy = (node, fn, obs = io) => { lazyFns.set(node, fn); node.setAttribute('data-lazy', ''); obs.observe(node); };
+
+// Browser erlauben nur begrenzt viele gleichzeitig geladene <video>/<audio>. Deshalb: weit entfernte wieder entladen.
+const live = [];
+function isFar(elm) {
+  if (!elm.isConnected) return true;
+  const r = elm.getBoundingClientRect(), root = (elm.closest('#iBody') || scroller).getBoundingClientRect();
+  return r.bottom < root.top - 1500 || r.top > root.bottom + 1500;
+}
+function track(elm, unload) {
+  elm._unload = unload;
+  if (!live.includes(elm)) live.push(elm);
+  while (live.length > 24) {
+    const k = live.findIndex(x => x !== elm && x !== playing && isFar(x));
+    if (k < 0) break;
+    live.splice(k, 1)[0]._unload();
+  }
+}
+function untrack(elm) { const k = live.indexOf(elm); if (k >= 0) live.splice(k, 1); }
+function freeMedia(root) {
+  root.querySelectorAll('audio,video').forEach(x => {
+    try { x.pause(); } catch {}
+    untrack(x); if (playing === x) playing = null;
+    if (x.getAttribute('src')) { x.removeAttribute('src'); try { x.load(); } catch {} }
+  });
+}
+
+const nice = name => name.replace(/^~[\s ]*/, '');     // WhatsApp setzt "~" vor Namen, die nicht in den Kontakten sind
+const who = name => name === S.me ? 'Du' : nice(name);
+const initials = name => { const w = name.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).filter(Boolean); return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); };
+const colorOf = name => S.colors.get(name) || '#8696a0';
+function dayLabel(m) { return m.ts.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+
+function docCard(icon, name, sub, round) {
+  const card = el('div', 'doc');
+  const ic = el('div', 'doc-ic' + (round ? ' round' : '')); ic.innerHTML = icon;
+  const tx = el('div', 'doc-tx'); const n = el('div', 'doc-name', name), s = el('div', 'doc-sub', sub);
+  tx.append(n, s); card.append(ic, tx);
+  return { card, name: n, sub: s };
+}
+async function openEntry(entry, name) {
+  try {
+    const a = el('a'); a.href = await entry.url(); a.rel = 'noopener';
+    if (['pdf', 'txt', ...IMG_EXT, 'mp4', 'webm', 'mp3', 'wav'].includes(extOf(entry.name))) a.target = '_blank'; else a.download = name;
+    document.body.append(a); a.click(); a.remove();
+  } catch (e) { toast(e.message || String(e)); }
+}
+function buildDoc(m) {
+  const name = prettyName(m.fileName), ext = extOf(name).toUpperCase().slice(0, 4) || 'DATEI';
+  const { card } = docCard(esc(ext), name, (ext ? ext + ' · ' : '') + fmtBytes(m.entry.size));
+  const dl = el('div', 'doc-dl'); dl.innerHTML = ICON.dl; card.append(dl);
+  card.title = 'Öffnen / herunterladen';
+  card.addEventListener('click', () => openEntry(m.entry, name));
+  return card;
+}
+function buildMissing(m) {
+  const { card } = docCard(esc(extOf(m.fileName).toUpperCase().slice(0, 4) || '?'), prettyName(m.fileName), 'Datei fehlt im Export');
+  card.classList.add('missing');
+  return card;
+}
+function fitBox(b, box, ratio) {
+  const r = Math.min(2.4, Math.max(0.56, ratio));
+  const w = Math.round(Math.max(190, Math.min(330, 400 * r)));
+  box.style.aspectRatio = String(r); b.style.width = (w + 6) + 'px';
+}
+function buildImage(m, b, i) {
+  const box = el('div', 'm-img'), img = new Image();
+  img.alt = ''; img.decoding = 'async'; box.append(img);
+  fitBox(b, box, ratios.get(i) || 4 / 3);
+  img.addEventListener('load', () => { if (img.naturalHeight) { ratios.set(i, img.naturalWidth / img.naturalHeight); fitBox(b, box, ratios.get(i)); } box.classList.add('ok'); });
+  img.addEventListener('error', () => { b.style.width = ''; b.classList.remove('over'); b.classList.add('wide', 'metaline'); box.replaceWith(buildDoc(m)); });
+  lazy(box, async () => { try { img.src = await m.entry.url(); } catch { img.dispatchEvent(new Event('error')); } });
+  box.addEventListener('click', () => openLightbox(i));
+  return box;
+}
+function buildVideo(m, b, i) {
+  const box = el('div', 'm-vid'), v = el('video');
+  v.preload = 'metadata'; v.playsInline = true;
+  const gif = m.media === 'gif';
+  if (gif) { v.muted = true; v.loop = true; v.autoplay = true; box.append(el('div', 'badge', 'GIF')); } else v.controls = true;
+  box.prepend(v);
+  fitBox(b, box, ratios.get(i) || 4 / 3);
+  const fail = () => { untrack(v); b.style.width = ''; b.classList.add('wide', 'metaline'); box.replaceWith(buildDoc(m)); };
+  const load = async () => { try { v.src = await m.entry.url(); track(v, unload); } catch { fail(); } };
+  const unload = () => { try { v.pause(); } catch {} v.removeAttribute('src'); try { v.load(); } catch {} lazy(box, load); };
+  v.addEventListener('loadedmetadata', () => { if (v.videoHeight) { ratios.set(i, v.videoWidth / v.videoHeight); fitBox(b, box, ratios.get(i)); } });
+  v.addEventListener('error', () => { if (v.getAttribute('src')) fail(); });
+  v.addEventListener('play', () => { if (!gif) { if (playing && playing !== v) playing.pause(); playing = v; } });
+  lazy(box, load);
+  return box;
+}
+function buildSticker(m) {
+  const box = el('div', 'm-sticker'), img = new Image(); img.alt = 'Sticker'; box.append(img);
+  lazy(box, async () => { try { img.src = await m.entry.url(); } catch {} });
+  return box;
+}
+// Dauer einer Sprachnachricht direkt aus der Ogg/Opus-Datei lesen (letzte Seite), ohne einen Player zu laden
+async function oggDuration(entry) {
+  const blob = await entry.fresh();
+  const tail = new Uint8Array(await blob.slice(Math.max(0, blob.size - 65536)).arrayBuffer());
+  for (let p = tail.length - 27; p >= 0; p--) {
+    if (tail[p] === 0x4f && tail[p + 1] === 0x67 && tail[p + 2] === 0x67 && tail[p + 3] === 0x53) {
+      const g = Number(new DataView(tail.buffer, tail.byteOffset + p + 6, 8).getBigUint64(0, true));
+      if (g > 0 && g < 48000 * 86400) return g / 48000;
+    }
+  }
+  return NaN;
+}
+function buildAudio(m, b, obs) {
+  const wrap = el('div', 'audio');
+  const btn = el('button', 'a-play'); btn.innerHTML = ICON.play; btn.title = 'Abspielen';
+  const mid = el('div', 'a-mid');
+  const range = el('input', 'a-range'); range.type = 'range'; range.min = 0; range.max = 1000; range.value = 0; range.setAttribute('aria-label', 'Position');
+  const time = el('div', 'a-time', '–:––');
+  mid.append(range, time);
+  const rate = el('button', 'a-rate', '1×'); rate.title = 'Geschwindigkeit';
+  const voice = /PTT|AUDIO/i.test(m.fileName) && ['opus', 'ogg', 'm4a', 'aac', 'amr'].includes(extOf(m.fileName));
+  const ic = el('div', 'a-ic'); ic.innerHTML = voice ? ICON.mic : ICON.note;
+  wrap.append(btn, mid, rate, ic);
+  const au = el('audio'); au.preload = 'metadata'; wrap.append(au);
+  let ready = null, seeking = false, known = NaN, speed = 1;
+  const total = () => isFinite(au.duration) && au.duration > 0 ? au.duration : known;
+  const show = () => { const T = total(); time.textContent = au.currentTime > 0 ? fmtDur(au.currentTime) + (isFinite(T) ? ' / ' + fmtDur(T) : '') : fmtDur(T); };
+  const fail = () => { untrack(au); b.classList.add('metaline'); wrap.replaceWith(buildDoc(m)); };
+  const unload = () => { ready = null; try { au.pause(); } catch {} au.removeAttribute('src'); try { au.load(); } catch {} range.value = 0; show(); };
+  const ensure = () => ready || (ready = m.entry.url().then(u => { au.src = u; au.playbackRate = speed; track(au, unload); }));
+  au.addEventListener('loadedmetadata', () => { if (isFinite(au.duration) && au.duration > 0) known = au.duration; au.playbackRate = speed; show(); });
+  au.addEventListener('durationchange', show);
+  au.addEventListener('timeupdate', () => { const T = total(); if (!seeking && isFinite(T) && T) range.value = Math.round(au.currentTime / T * 1000); show(); });
+  au.addEventListener('play', () => { if (playing && playing !== au) playing.pause(); playing = au; btn.innerHTML = ICON.pause; });
+  au.addEventListener('pause', () => { btn.innerHTML = ICON.play; });
+  au.addEventListener('ended', () => { range.value = 0; au.currentTime = 0; show(); });
+  au.addEventListener('error', () => { if (au.getAttribute('src')) fail(); });
+  btn.addEventListener('click', async () => { try { await ensure(); if (au.paused) await au.play(); else au.pause(); } catch (e) { if (e && e.name !== 'AbortError') fail(); } });
+  range.addEventListener('input', () => { seeking = true; });
+  range.addEventListener('change', async () => { try { await ensure(); const T = total(); if (isFinite(T)) au.currentTime = range.value / 1000 * T; } catch {} seeking = false; });
+  rate.addEventListener('click', () => { speed = { 1: 1.5, 1.5: 2, 2: 1 }[speed] || 1; au.playbackRate = speed; rate.textContent = String(speed).replace('.', ',') + '×'; });
+  // Der Player selbst wird erst beim Abspielen geladen; die Dauer kommt bei Sprachnachrichten direkt aus der Datei.
+  lazy(wrap, () => {
+    if (['opus', 'ogg', 'oga'].includes(extOf(m.fileName))) oggDuration(m.entry).then(d => { if (!isFinite(known)) known = d; show(); }, () => {});
+    else ensure().catch(() => {});
+  }, obs);
+  return wrap;
+}
+function buildContact(m) {
+  const base = prettyName(m.fileName).replace(/\.vcf$/i, '');
+  const { card, name, sub } = docCard(ICON.user, base, 'Kontakt', true);
+  card.title = 'Kontaktdatei herunterladen';
+  card.addEventListener('click', () => openEntry(m.entry, prettyName(m.fileName)));
+  lazy(card, async () => {
+    try {
+      const t = await (await m.entry.blob()).text();
+      const fn = /^FN[^:\n]*:(.+)$/mi.exec(t), tel = /^(?:item\d+\.)?TEL[^:\n]*:(.+)$/mi.exec(t);
+      if (fn) name.textContent = fn[1].trim();
+      if (tel) sub.textContent = tel[1].trim();
+    } catch {}
+  });
+  return card;
+}
+function buildLocation(m) {
+  const { card } = docCard(ICON.pin, 'Standort', m.lat.toFixed(5) + ', ' + m.lon.toFixed(5) + ' · in Karten öffnen', true);
+  const a = el('a', 'doc'); a.href = m.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.append(...card.childNodes);
+  return a;
+}
+function buildPoll(m) {
+  const box = el('div', 'poll'); box.append(el('div', 'poll-q', m.question));
+  const max = Math.max(1, ...m.options.map(o => o.votes));
+  for (const o of m.options) {
+    const row = el('div', 'poll-o'), line = el('div', 'poll-l');
+    line.append(el('span', '', o.label), el('b', '', String(o.votes)));
+    const bar = el('div', 'poll-b'), fill = el('i'); fill.style.width = (o.votes / max * 100) + '%'; bar.append(fill);
+    row.append(line, bar); box.append(row);
+  }
+  return box;
+}
+function buildCall(m) {
+  const { card } = docCard(m.video ? ICON.video : ICON.phone, m.label, m.detail || (m.missed ? 'Verpasst' : 'Anruf'), true);
+  card.classList.add('call'); if (m.missed) card.classList.add('missed');
+  return card;
+}
+const OMIT_LABEL = { image: 'Bild', video: 'Video', audio: 'Sprachnachricht / Audio', sticker: 'Sticker', gif: 'GIF', doc: 'Dokument', contact: 'Kontakt', any: 'Medien' };
+
+function buildRow(i) {
+  const m = S.msgs[i], prev = S.msgs[i - 1];
+  if (m.kind === 'system') {
+    const row = el('div', 'row sys'); row.dataset.i = i;
+    row.append(el('div', 'chip' + (ENC_RE.test(m.text) ? ' notice' : ''), (ENC_RE.test(m.text) ? '🔒 ' : '') + m.text));
+    return row;
+  }
+  const out = S.me !== null && m.sender === S.me;
+  const first = !prev || prev.kind === 'system' || prev.sender !== m.sender || prev.day !== m.day;
+  const row = el('div', 'row ' + (out ? 'out' : 'in') + (first ? ' first' : '')); row.dataset.i = i;
+  const b = el('div', 'bubble'); row.append(b);
+  const mb = el('button', 'more'); mb.innerHTML = ICON.chev; mb.title = 'Menü'; mb.setAttribute('aria-label', 'Nachrichtenmenü');
+  mb.addEventListener('click', e => { e.stopPropagation(); const r = mb.getBoundingClientRect(); openMenu(i, r.right, r.bottom + 4, true); });
+  b.append(mb);
+  const starred = S.stars.has(m.id);
+  if (S.group && !out && first) { const s = el('div', 'sender', nice(m.sender)); s.style.color = colorOf(m.sender); b.append(s); }
+
+  let text = m.text, textLike = true;
+  if (m.kind === 'media') {
+    textLike = false;
+    if (!m.entry) { b.classList.add('wide'); b.append(buildMissing(m)); }
+    else if (m.media === 'image') { b.classList.add('media'); b.append(buildImage(m, b, i)); if (!text) b.classList.add('over'); }
+    else if (m.media === 'video' || m.media === 'gif') { b.classList.add('media'); b.append(buildVideo(m, b, i)); if (!text) b.classList.add('metaline'); }
+    else if (m.media === 'sticker') { b.classList.add('sticker'); b.append(buildSticker(m)); }
+    else if (m.media === 'audio') { b.classList.add('wide'); b.append(buildAudio(m, b)); }
+    else if (m.media === 'contact') { b.classList.add('wide'); b.append(buildContact(m)); }
+    else { b.classList.add('wide'); b.append(buildDoc(m)); }
+    if (!text && !b.classList.contains('media') && m.media !== 'sticker' && m.media !== 'audio') b.classList.add('metaline');
+    if (!text && !m.entry) b.classList.add('metaline');
+  } else if (m.kind === 'location') { textLike = false; b.classList.add('wide', 'metaline'); b.append(buildLocation(m)); }
+  else if (m.kind === 'poll') { textLike = false; text = ''; b.classList.add('wide'); b.append(buildPoll(m)); }
+  else if (m.kind === 'call') { textLike = false; b.classList.add('metaline'); b.append(buildCall(m)); }
+
+  const spW = 44 + (out ? 22 : 0) + (m.edited ? 62 : 0) + (starred ? 16 : 0);
+  const sp = `<span class="sp" style="width:${spW}px"></span>`;
+  if (m.kind === 'omitted' || m.kind === 'deleted' || m.kind === 'empty') {
+    const n = el('div', 'note text');
+    const label = m.kind === 'deleted' ? m.text : m.kind === 'empty' ? 'Nachricht ohne Inhalt im Export' : (OMIT_LABEL[m.media] || 'Medien') + ' – nicht im Export enthalten';
+    n.innerHTML = (m.kind === 'omitted' ? ICON.cam : ICON.ban) + '<span>' + esc(label) + sp + '</span>';
+    b.append(n);
+  } else if (text) {
+    const t = el('div', 'text'); t.innerHTML = fmt(text) + sp;
+    if (textLike) { const n = emojiCount(text); if (n >= 1 && n <= 3) t.classList.add('big' + n); }
+    b.append(t);
+  }
+  const meta = el('div', 'meta'); meta.title = m.ts.toLocaleString('de-DE');
+  meta.innerHTML = (starred ? '<span class="star" title="Mit Stern markiert">' + ICON.starS + '</span>' : '') + (m.edited ? '<span>Bearbeitet</span>' : '') + '<span>' + m.time + '</span>' + (out ? ICON.ticks : '');
+  b.append(meta);
+  if (S.term) highlight(b, S.term);
+  return row;
+}
+
+/* ---------- Fenster-Rendering: es sind immer nur einige hundert Nachrichten im DOM ---------- */
+function addRow(i, atTop) {
+  const m = S.msgs[i], node = buildRow(i);
+  let sec = atTop ? list.firstElementChild : list.lastElementChild;
+  if (!sec || sec.dataset.day !== m.day) {
+    sec = el('section', 'day'); sec.dataset.day = m.day;
+    sec.append(el('div', 'chip date', dayLabel(m)));
+    if (atTop) list.prepend(sec); else list.append(sec);
+  }
+  if (atTop) sec.firstElementChild.after(node); else sec.append(node);
+  rowMap.set(i, node);
+}
+function releaseRow(node) {
+  freeMedia(node);
+  node.querySelectorAll('[data-lazy]').forEach(x => io.unobserve(x));
+}
+function removeRow(i) {
+  const node = rowMap.get(i); if (!node) return;
+  releaseRow(node);
+  const sec = node.parentElement; node.remove(); rowMap.delete(i);
+  if (sec && sec.children.length <= 1) sec.remove();
+}
+function renderWindow(a, b) {
+  closeMenu();
+  for (const node of rowMap.values()) releaseRow(node);
+  rowMap.clear(); list.textContent = '';
+  S.first = S.last = a;
+  for (let i = a; i < b; i++) addRow(i, false);
+  S.last = b;
+}
+function growTop() {
+  const a = Math.max(0, S.first - CHUNK), h0 = scroller.scrollHeight, t0 = scroller.scrollTop;
+  for (let i = S.first - 1; i >= a; i--) addRow(i, true);
+  S.first = a;
+  scroller.scrollTop = t0 + (scroller.scrollHeight - h0);
+  while (S.last - S.first > MAXROWS) removeRow(--S.last);
+}
+function growBottom() {
+  const b = Math.min(S.msgs.length, S.last + CHUNK);
+  for (let i = S.last; i < b; i++) addRow(i, false);
+  S.last = b;
+  if (S.last - S.first > MAXROWS) {
+    const h0 = scroller.scrollHeight, t0 = scroller.scrollTop;
+    while (S.last - S.first > MAXROWS) removeRow(S.first++);
+    scroller.scrollTop = t0 - (h0 - scroller.scrollHeight);
+  }
+}
+function onScroll() {
+  if (!S.loaded) return;
+  if (scroller.scrollTop < EDGE && S.first > 0) growTop();
+  if (scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < EDGE && S.last < S.msgs.length) growBottom();
+  const dist = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight, atEnd = S.last === S.msgs.length;
+  S.stick = atEnd && dist < 40;
+  $('#toBottom').hidden = atEnd && dist < 500;
+  updateStuck();
+}
+// Das Datum des gerade sichtbaren Tages "klebt" oben – wie im Original nur, solange gescrollt wird.
+let stuckChip = null, idleTimer = 0;
+function updateStuck() {
+  const top = scroller.getBoundingClientRect().top; let found = null;
+  for (const sec of list.children) {
+    const r = sec.getBoundingClientRect();
+    if (r.bottom <= top + 8) continue;
+    if (r.top < top - 2) found = sec.firstElementChild;
+    break;
+  }
+  if (found !== stuckChip) { if (stuckChip) stuckChip.classList.remove('stuck'); stuckChip = found; if (found) found.classList.add('stuck'); }
+  scroller.classList.remove('idle'); clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => scroller.classList.add('idle'), 1400);
+}
+let ticking = false;
+scroller.addEventListener('scroll', () => {
+  // sofort merken, ob der Nutzer vom Ende weggescrollt hat – sonst würde ein nachladendes Bild ihn zurückziehen
+  S.stick = S.last === S.msgs.length && scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 40;
+  if (ticking) return;
+  ticking = true;
+  const run = () => { if (ticking) { ticking = false; onScroll(); } };
+  requestAnimationFrame(run); setTimeout(run, 120);   // Timer als Reserve, falls der Browser gerade keine Frames zeichnet
+}, { passive: true });
+new ResizeObserver(() => { if (S.stick && S.loaded) scroller.scrollTop = scroller.scrollHeight; }).observe(list);
+window.addEventListener('resize', () => { if (S.stick && S.loaded) scroller.scrollTop = scroller.scrollHeight; });
+
+function toBottom() {
+  const n = S.msgs.length;
+  renderWindow(Math.max(0, n - 120), n);
+  scroller.scrollTop = scroller.scrollHeight; S.stick = true; $('#toBottom').hidden = true;
+}
+function jumpTo(i, flash, block) {
+  if (!(i >= S.first && i < S.last)) renderWindow(Math.max(0, i - 40), Math.min(S.msgs.length, i + 100));
+  const row = rowMap.get(i); if (!row) return;
+  S.stick = false;
+  const top = scroller.getBoundingClientRect().top;
+  const target = block === 'start' ? (row.parentElement.firstElementChild.nextElementSibling === row ? row.parentElement : row) : row;
+  const r = target.getBoundingClientRect();
+  scroller.scrollTop += r.top - top - (block === 'start' ? 4 : Math.max(50, (scroller.clientHeight - r.height) / 2));
+  if (flash) { list.querySelectorAll('.row.flash').forEach(r => r.classList.remove('flash')); void row.offsetWidth; row.classList.add('flash'); }
+  onScroll();
+}
+function rerender() {     // gleiche Stelle behalten, z. B. nach "Wer bin ich?" oder neuer Suche
+  const top = scroller.getBoundingClientRect().top; let anchor = null;
+  for (let i = S.first; i < S.last; i++) { const r = rowMap.get(i).getBoundingClientRect(); if (r.bottom > top) { anchor = { i, off: r.top - top }; break; } }
+  const stick = S.stick;
+  renderWindow(S.first, S.last);
+  if (stick) scroller.scrollTop = scroller.scrollHeight;
+  else if (anchor && rowMap.get(anchor.i)) scroller.scrollTop += rowMap.get(anchor.i).getBoundingClientRect().top - top - anchor.off;
+}
+
+/* =====================================================================
+   Chat öffnen
+   ===================================================================== */
+function toast(msg, ms) {
+  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, ms || 6000);
+}
+// Chatname: aus dem Dateinamen ("WhatsApp Chat mit …") und – beim iPhone – aus der ersten Zeile des Verlaufs
+function chatTitle(txtName, srcName, parsed) {
+  const P = String.raw`^WhatsApp[ _-]*Chat(?:[ _-]+(?:mit|with|con|avec|met|com|de))?[ _-]+(.+?)`;
+  const clean = s => s.replace(/^[\s_‎‪-‮]+|[\s_‎‪-‮]+$/g, '');
+  let fromFile = '';
+  let m = new RegExp(P + String.raw`\.txt$`, 'i').exec(txtName);
+  if (!m) m = new RegExp(P + String.raw`(?:\s*\(\d+\))?(?:\.zip)?$`, 'i').exec(srcName || '');
+  if (m) fromFile = clean(m[1]);
+  const f = parsed.msgs[0];
+  const fromChat = parsed.ios && f && f.kind === 'system' && f.sysSender ? f.sysSender : '';
+  return { fromFile, fromChat };
+}
+
+/* ---------- Zuletzt geöffneten Chat im Browser (IndexedDB) behalten ---------- */
+const DB = {
+  db: null,
+  open() {
+    if (this.db) return this.db;
+    return (this.db = new Promise((res, rej) => {
+      const r = indexedDB.open('wa-viewer', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    }));
+  },
+  async run(mode, fn) {
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const tx = db.transaction('kv', mode), q = fn(tx.objectStore('kv'));
+      tx.oncomplete = () => res(q && q.result); tx.onerror = tx.onabort = () => rej(tx.error || new Error('Speichern fehlgeschlagen'));
+    });
+  },
+  get(k) { return this.run('readonly', st => st.get(k)); },
+  set(k, v) { return this.run('readwrite', st => st.put(v, k)); },
+  del(k) { return this.run('readwrite', st => st.delete(k)); },
+};
+async function rememberChat(files, label) {
+  try {
+    const zips = files.filter(f => /\.zip$/i.test(f.name)), keep = zips.length && !files.some(f => /\.txt$/i.test(f.name)) ? [zips[0]] : files;
+    // Dateien als echte Kopie ablegen (nicht nur als Verweis), damit der Chat auch ohne die Originaldatei wieder aufgeht
+    const copies = keep.map(f => new File([f], f.name, { type: f.type, lastModified: f.lastModified }));
+    await DB.set('last', { files: copies, label: label || '', at: Date.now() });
+    try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch {}
+    $('#bForget').hidden = false;
+  } catch (e) {
+    console.warn(e);
+    toast('Der Chat ist geöffnet, konnte aber nicht auf dem Gerät gespeichert werden (zu groß oder Speicher voll). Beim nächsten Mal die ZIP bitte erneut wählen.', 9000);
+  }
+}
+$('#bForget').addEventListener('click', async () => {
+  try { await DB.del('last'); } catch {}
+  $('#bForget').hidden = true; toast('Gespeicherter Chat wurde von diesem Gerät entfernt. Sterne bleiben erhalten.', 4000);
+});
+
+async function load(files, label, fromStore) {
+  files = [...files].filter(f => f && f.name);
+  if (!files.length) return false;
+  $('#busy').hidden = false;
+  try {
+    const zips = files.filter(f => /\.zip$/i.test(f.name)), txts = files.filter(f => /\.txt$/i.test(f.name));
+    const set = new FileSet(); let srcName = label || '';
+    if (zips.length && !txts.length) {
+      const zip = zips[0]; srcName = zip.name;
+      for (const e of await readZip(zip)) set.add(e.name, e.usize, mime => zipBlob(zip, e, mime));
+    } else {
+      for (const f of files) set.add(f.name, f.size, async mime => f.slice(0, f.size, mime === 'application/octet-stream' ? (f.type || mime) : mime));
+    }
+    const score = e => /^_chat\.txt$/i.test(e.name) ? 3 : /^WhatsApp/i.test(e.name) ? 2 : 1;
+    const cands = [...set.map.values()].filter(e => /\.txt$/i.test(e.name)).sort((a, b) => score(b) - score(a) || b.size - a.size);
+    let parsed = null, txtName = '';
+    for (const c of cands) {
+      const p = parseChat(await (await c.blob()).text(), set);
+      if (p.msgs.length) { parsed = p; txtName = c.name; break; }
+    }
+    if (!parsed) throw new Error(cands.length ? 'In der Textdatei wurden keine WhatsApp-Nachrichten erkannt.' : 'Keine Chat-Textdatei (.txt) gefunden. Bitte die ZIP-Datei oder den Ordner des WhatsApp-Exports wählen.');
+    openChat(parsed, set, txtName, srcName);
+    if (!fromStore) rememberChat(files, label);
+    else $('#bForget').hidden = false;
+    if (!store.get('wa-viewer:tip')) {
+      store.set('wa-viewer:tip', '1');
+      setTimeout(() => toast(window.matchMedia('(hover: none)').matches ? 'Tipp: Nachricht lange gedrückt halten, um sie mit Stern zu markieren.' : 'Tipp: Rechtsklick oder Doppelklick auf eine Nachricht, um sie mit Stern zu markieren.', 6000), 900);
+    }
+    return true;
+  } catch (e) {
+    console.error(e); if (!fromStore) toast(e.message || String(e));
+    return false;
+  } finally { $('#busy').hidden = true; }
+}
+
+function openChat(parsed, set, txtName, srcName) {
+  if (S.set) S.set.dispose();
+  if (playing) { try { playing.pause(); } catch {} playing = null; }
+  ratios.clear(); closeInfo(); closeLightbox();
+  S.gen++; tq.length = 0;
+  for (const p of thumbs.values()) p.then(t => { if (t.own) URL.revokeObjectURL(t.url); }, () => {});
+  thumbs.clear();
+  const msgs = parsed.msgs, counts = new Map();
+  for (const m of msgs) if (m.sender !== null) counts.set(m.sender, (counts.get(m.sender) || 0) + 1);
+  const parts = [...counts.keys()];
+  S.msgs = msgs; S.set = set; S.parts = parts; S.counts = counts; S.group = parts.length > 2;
+  S.colors = new Map(parts.map((p, i) => [p, COLORS[i % COLORS.length]]));
+  S.gallery = []; S.docs = []; S.audios = []; S.links = null;
+  msgs.forEach((m, i) => {
+    if (m.kind !== 'media' || !m.entry) return;
+    if (m.media === 'image' || m.media === 'video' || m.media === 'gif') S.gallery.push(i);
+    else if (m.media === 'audio') S.audios.push(i);
+    else if (m.media === 'doc' || m.media === 'contact') S.docs.push(i);
+  });
+  S.term = ''; S.hits = []; S.hit = -1; $('#q').value = ''; $('#qCnt').textContent = ''; $('#searchbar').hidden = true;
+
+  const { fromFile, fromChat } = chatTitle(txtName, srcName, parsed);
+  const partner = [fromChat, fromFile].find(n => n && parts.includes(n)) || '';      // Einzelchat: Name des Gegenübers
+  let title = parts.length > 2 ? (fromFile || fromChat) : (fromChat || fromFile);
+  S.alt = fromFile && fromFile !== title && fromFile !== nice(title) ? fromFile : '';   // z. B. Telefonnummer aus dem Dateinamen
+  S.key = 'wa-viewer:me:' + (title || parts.join('|'));
+  // Wer bin ich? 1. gemerkte Auswahl, 2. "Du hast diese Nachricht gelöscht", 3. Einzelchat: der andere steht im Dateinamen
+  let me, saved = store.get(S.key);
+  if (saved !== null && (saved === '' || parts.includes(saved))) me = saved === '' ? null : saved;
+  if (me === undefined) { const d = msgs.find(m => m.byMe); if (d) me = d.sender; }
+  if (me === undefined && partner && parts.length <= 2) me = parts.find(p => p !== partner) ?? null;
+  if (me === undefined && parts.length === 1 && title && !parts.includes(title)) me = parts[0];
+  const ask = me === undefined && parts.length > 0;
+  S.me = me === undefined ? null : me;
+  if (!title) title = (!S.group && parts.find(p => p !== S.me)) || (S.group ? 'Gruppenchat' : 'WhatsApp-Chat');
+  S.title = nice(title); S.loaded = true;
+  // Stabile Kennung je Nachricht (Zeit + Absender + Inhalt) – bleibt auch bei einem neueren, längeren Export gleich
+  const seen = new Map();
+  for (const m of msgs) {
+    const base = m.day + ' ' + m.time + '|' + (m.sender || '') + '|' + (m.fileName || m.text || m.kind).slice(0, 80);
+    const n = (seen.get(base) || 0) + 1; seen.set(base, n);
+    m.id = base + '#' + n;
+  }
+  S.starKey = 'wa-viewer:stars:' + (title || parts.join('|'));
+  S.stars = new Set();
+  try { const ids = JSON.parse(store.get(S.starKey) || '[]'); if (Array.isArray(ids)) ids.forEach(x => S.stars.add(x)); } catch {}
+
+  $('#start').hidden = true; $('#app').hidden = false; $('#bBack').hidden = false;
+  const d = $('#dateIn'); d.min = msgs[0].day; d.max = msgs[msgs.length - 1].day; d.value = '';
+  drawHeader(); toBottom();
+  if (ask) askMe(true);
+}
+function drawHeader() {
+  document.title = S.title + ' – Chat-Viewer';
+  $('#hTitle').textContent = S.title;
+  const av = $('#hAvatar');
+  if (S.group) { av.innerHTML = ICON.group; av.style.background = '#8696a0'; }
+  else { av.textContent = initials(S.title); av.style.background = colorOf(S.parts.find(p => p !== S.me) || ''); }
+  const f = d => d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const range = S.msgs.length.toLocaleString('de-DE') + ' Nachrichten · ' + f(S.msgs[0].ts) + ' – ' + f(S.msgs[S.msgs.length - 1].ts);
+  $('#hSub').textContent = S.group ? S.parts.map(who).join(', ') : range;
+  $('#hSub').title = S.group ? range : '';
+}
+function askMe(firstTime) {
+  const dlg = $('#dlg'); dlg.textContent = '';
+  const box = el('div', 'dlg-box');
+  box.append(el('h2', '', 'Wer bist du in diesem Chat?'));
+  box.append(el('p', '', 'Deine Nachrichten erscheinen dann rechts in Grün. Der Export selbst verrät das leider nicht.'));
+  const lst = el('div', 'dlg-list');
+  const add = (name, label, sub) => {
+    const b = el('button', 'dlg-item' + (!firstTime && S.me === name ? ' sel' : ''));
+    const av = el('div', 'avatar', name === null ? '–' : initials(nice(name))); av.style.background = name === null ? '#8696a0' : colorOf(name);
+    const tx = el('div'); tx.append(el('b', '', label), el('small', '', sub));
+    b.append(av, tx);
+    b.addEventListener('click', () => { S.me = name; store.set(S.key, name === null ? '' : name); dlg.hidden = true; drawHeader(); rerender(); if (!$('#info').hidden) drawInfo(INFO.view); });
+    lst.append(b);
+  };
+  for (const p of S.parts) add(p, nice(p), S.counts.get(p).toLocaleString('de-DE') + ' Nachrichten');
+  add(null, 'Niemand davon', 'Alle Nachrichten links anzeigen');
+  box.append(lst); dlg.append(box); dlg.hidden = false;
+}
+$('#dlg').addEventListener('click', e => { if (e.target === $('#dlg')) $('#dlg').hidden = true; });
+
+/* ---------- Sterne ---------- */
+function saveStars() { store.set(S.starKey, JSON.stringify([...S.stars])); }
+function redrawRow(i) {
+  const old = rowMap.get(i); if (!old) return;
+  const node = buildRow(i); releaseRow(old); old.replaceWith(node); rowMap.set(i, node);
+}
+function toggleStar(i) {
+  const m = S.msgs[i]; if (!m || m.kind === 'system') return;
+  const on = !S.stars.has(m.id);
+  if (on) S.stars.add(m.id); else S.stars.delete(m.id);
+  saveStars(); redrawRow(i);
+  if (!$('#lb').hidden) drawLbStar();
+  if (!$('#info').hidden && (INFO.view === 'stars' || INFO.view === 'main')) { const y = $('#iBody').scrollTop; drawInfo(INFO.view); $('#iBody').scrollTop = y; }
+  toast(on ? 'Mit Stern markiert' : 'Stern entfernt', 1800);
+}
+const starredList = () => { const out = []; S.msgs.forEach((m, i) => { if (S.stars.has(m.id)) out.push(i); }); return out; };
+
+/* ---------- Nachrichtenmenü (lange drücken, Rechtsklick oder Pfeil in der Blase) ---------- */
+const MENU = { i: -1 };
+function closeMenu() {
+  if (MENU.i < 0) return;
+  const r = rowMap.get(MENU.i); if (r) r.classList.remove('picked');
+  MENU.i = -1; $('#menu').hidden = true; $('#menuBg').hidden = true;
+}
+function openMenu(i, x, y, fromButton) {
+  const m = S.msgs[i]; if (!m || m.kind === 'system') return;
+  if (MENU.i === i) return;
+  closeMenu();
+  MENU.i = i;
+  const row = rowMap.get(i); if (row) row.classList.add('picked');
+  const menu = $('#menu'); menu.textContent = '';
+  const item = (icon, label, fn) => {
+    const b = el('button'); b.setAttribute('role', 'menuitem'); b.innerHTML = icon; b.append(el('span', '', label));
+    b.addEventListener('click', () => { closeMenu(); fn(); });
+    menu.append(b);
+  };
+  const on = S.stars.has(m.id);
+  item(on ? ICON.starOff : ICON.star, on ? 'Stern entfernen' : 'Mit Stern markieren', () => toggleStar(i));
+  const copyText = m.kind === 'poll' ? m.text : (m.kind === 'text' || m.text) ? m.text : '';
+  if (copyText) item(ICON.copy, 'Kopieren', async () => {
+    try { await navigator.clipboard.writeText(copyText); toast('Text kopiert', 1800); }
+    catch { toast('Kopieren wird hier nicht unterstützt.'); }
+  });
+  if (m.kind === 'media' && m.entry && (m.media === 'doc' || m.media === 'contact' || m.media === 'audio')) item(ICON.dl, 'Datei öffnen', () => openEntry(m.entry, prettyName(m.fileName)));
+  $('#menuBg').hidden = false; menu.hidden = false;
+  const W = window.innerWidth, H = window.innerHeight, w = menu.offsetWidth, h = menu.offsetHeight;
+  let left = fromButton ? x - w : x, top = y;
+  if (left + w > W - 8) left = W - w - 8; if (left < 8) left = 8;
+  if (top + h > H - 8) top = Math.max(8, y - h - (fromButton ? 34 : 0));
+  menu.style.left = left + 'px'; menu.style.top = top + 'px';
+  $('#toast').hidden = true;
+  if (!window.matchMedia('(hover: none)').matches) menu.querySelector('button').focus({ preventScroll: true });
+}
+$('#menuBg').addEventListener('click', closeMenu);
+$('#menuBg').addEventListener('contextmenu', e => { e.preventDefault(); closeMenu(); });
+scroller.addEventListener('scroll', closeMenu, { passive: true });
+
+const SKIP = 'input,button,video,audio,a,.a-range';
+list.addEventListener('contextmenu', e => {
+  const b = e.target.closest('.bubble'); if (!b || e.target.closest(SKIP)) return;
+  e.preventDefault(); openMenu(+b.closest('.row').dataset.i, e.clientX, e.clientY);
+});
+list.addEventListener('dblclick', e => {   // Doppelklick am Computer = Stern umschalten
+  const b = e.target.closest('.bubble'); if (!b || e.target.closest(SKIP + ',.m-img')) return;
+  if (window.matchMedia('(hover: none)').matches) return;
+  window.getSelection && window.getSelection().removeAllRanges();
+  toggleStar(+b.closest('.row').dataset.i);
+});
+let press = null, swallowClick = 0;
+list.addEventListener('touchstart', e => {
+  if (e.touches.length !== 1) { press && clearTimeout(press.t); press = null; return; }
+  const b = e.target.closest('.bubble'); if (!b || e.target.closest(SKIP)) return;
+  const t = e.touches[0], i = +b.closest('.row').dataset.i;
+  press = { x: t.clientX, y: t.clientY, fired: false };
+  press.t = setTimeout(() => { if (!press) return; press.fired = true; swallowClick = Date.now(); try { navigator.vibrate && navigator.vibrate(12); } catch {} openMenu(i, press.x, press.y); }, 450);
+}, { passive: true });
+list.addEventListener('touchmove', e => {
+  if (!press) return; const t = e.touches[0];
+  if (Math.abs(t.clientX - press.x) > 10 || Math.abs(t.clientY - press.y) > 10) { clearTimeout(press.t); press = null; }
+}, { passive: true });
+list.addEventListener('touchend', e => { if (!press) return; clearTimeout(press.t); if (press.fired && e.cancelable) e.preventDefault(); press = null; });
+list.addEventListener('touchcancel', () => { if (press) { clearTimeout(press.t); press = null; } });
+list.addEventListener('click', e => { if (Date.now() - swallowClick < 700) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+/* ---------- Suche ---------- */
+const hay = m => m._hay || (m._hay = ((m.text || '') + ' ' + (m.fileName || '')).toLowerCase());
+function runSearch() {
+  const term = $('#q').value.trim();
+  if (term === S.term) return;
+  S.term = term; S.hits = [];
+  if (term) { const lt = term.toLowerCase(); S.msgs.forEach((m, i) => { if (m.kind !== 'system' && hay(m).includes(lt)) S.hits.push(i); }); }
+  S.hit = S.hits.length - 1;
+  rerender(); showHit();
+}
+function showHit() {
+  $('#qCnt').textContent = !S.term ? '' : S.hits.length ? (S.hits.length - S.hit) + ' von ' + S.hits.length : 'Keine Treffer';
+  if (S.hit >= 0) jumpTo(S.hits[S.hit], true);
+}
+function stepHit(d) { if (!S.hits.length) return; S.hit = (S.hit + d + S.hits.length) % S.hits.length; showHit(); }
+function toggleSearch(on) {
+  const bar = $('#searchbar'); bar.hidden = !on;
+  if (on) { $('#q').focus(); $('#q').select(); } else { $('#q').value = ''; runSearch(); }
+}
+let qTimer = 0;
+$('#q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(runSearch, 220); });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(qTimer); if ($('#q').value.trim() !== S.term) runSearch(); else stepHit(e.shiftKey ? 1 : -1); } });
+
+/* ---------- Bildansicht ---------- */
+const LB = { pos: -1 };
+async function showLightbox() {
+  const i = S.gallery[LB.pos], m = S.msgs[i], img = $('#lbImg'), vid = $('#lbVid'), isImg = m.media === 'image';
+  stopLbVideo(); img.removeAttribute('src'); img.hidden = !isImg; vid.hidden = isImg;
+  $('#lbWho').textContent = who(m.sender);
+  $('#lbWhen').textContent = m.ts.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + m.time + ' · ' + (LB.pos + 1) + ' von ' + S.gallery.length;
+  $('#lbText').textContent = m.text || '';
+  drawLbStar();
+  $('#lbPrev').disabled = LB.pos <= 0; $('#lbNext').disabled = LB.pos >= S.gallery.length - 1;
+  try {
+    const u = await m.entry.url();
+    if (S.gallery[LB.pos] !== i || $('#lb').hidden) return;
+    if (isImg) img.src = u;
+    else { if (playing) { try { playing.pause(); } catch {} } vid.loop = vid.muted = m.media === 'gif'; vid.src = u; vid.play().catch(() => {}); }
+  } catch (e) { toast(e.message || String(e)); }
+}
+function stopLbVideo() { const v = $('#lbVid'); try { v.pause(); } catch {} if (v.getAttribute('src')) { v.removeAttribute('src'); try { v.load(); } catch {} } }
+function openLightbox(i) { LB.pos = S.gallery.indexOf(i); if (LB.pos < 0) return; $('#lb').hidden = false; showLightbox(); }
+function closeLightbox() { $('#lb').hidden = true; $('#lbImg').removeAttribute('src'); stopLbVideo(); }
+$('#lbGo').addEventListener('click', () => { const i = S.gallery[LB.pos]; closeLightbox(); goToMsg(i); });
+function navLightbox(d) { const p = LB.pos + d; if (p < 0 || p >= S.gallery.length) return; LB.pos = p; showLightbox(); }
+$('#lbClose').addEventListener('click', closeLightbox);
+$('#lbPrev').addEventListener('click', () => navLightbox(-1));
+$('#lbNext').addEventListener('click', () => navLightbox(1));
+$('#lbDl').addEventListener('click', async () => { const m = S.msgs[S.gallery[LB.pos]]; const a = el('a'); a.href = await m.entry.url(); a.download = m.fileName; document.body.append(a); a.click(); a.remove(); });
+$('#lb').addEventListener('click', e => { if (e.target.classList.contains('lb-mid')) closeLightbox(); });
+
+/* =====================================================================
+   Chat-Info (Klick auf den Namen): Profil, Übersicht, „Medien, Links und Doks“
+   ===================================================================== */
+const INFO = { view: 'main', tab: 'media', more: null };
+const TABS = { media: 'Medien', docs: 'Doks', links: 'Links', audio: 'Audio' };
+const EMPTY = { media: 'Keine Fotos oder Videos im Export', docs: 'Keine Dokumente im Export', links: 'Keine Links in diesem Chat', audio: 'Keine Sprachnachrichten im Export' };
+const isNarrow = () => window.matchMedia('(max-width: 900px)').matches;
+const shortDate = m => m.ts.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+function getLinks() {
+  if (S.links) return S.links;
+  const out = [];
+  S.msgs.forEach((m, i) => {
+    if (!m.text || m.kind === 'system' || m.kind === 'poll' || m.kind === 'deleted' || m.kind === 'omitted') return;
+    for (const u of m.text.match(URL_RE) || []) { const s = splitUrl(u); out.push({ i, url: s.url, href: s.href }); }
+  });
+  return (S.links = out);
+}
+const tabItems = tab => tab === 'media' ? S.gallery : tab === 'docs' ? S.docs : tab === 'audio' ? S.audios : getLinks();
+
+// Kleine Vorschaubilder fürs Medien-Raster (damit nicht hunderte Fotos in voller Größe im Speicher liegen)
+const thumbs = new Map(), tq = []; let tActive = 0;
+function pumpThumbs() { while (tActive < 4 && tq.length) { tActive++; tq.pop()().finally(() => { tActive--; pumpThumbs(); }); } }
+function thumb(i) {
+  let p = thumbs.get(i);
+  if (!p) {
+    const m = S.msgs[i], gen = S.gen;
+    p = new Promise((res, rej) => tq.push(() => makeThumb(m).then(t => { if (gen !== S.gen && t.own) URL.revokeObjectURL(t.url); res(t); }, rej)));
+    thumbs.set(i, p); pumpThumbs();
+  }
+  return p;
+}
+function canvasBlob(src, w, h) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  c.getContext('2d').drawImage(src, 0, 0, w, h);
+  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('Vorschau fehlgeschlagen')), 'image/jpeg', 0.78));
+}
+async function makeThumb(m) {
+  if (m.media === 'image') {
+    try {
+      const bmp = await createImageBitmap(await m.entry.fresh(), { resizeWidth: 320, resizeQuality: 'medium' });
+      const blob = await canvasBlob(bmp, bmp.width, bmp.height); bmp.close();
+      return { url: URL.createObjectURL(blob), own: true };
+    } catch { return { url: await m.entry.url(), own: false }; }
+  }
+  const src = URL.createObjectURL(await m.entry.fresh()), v = document.createElement('video');
+  try {
+    v.muted = true; v.playsInline = true; v.preload = 'auto';
+    await new Promise((res, rej) => {
+      v.addEventListener('loadeddata', res, { once: true });
+      v.addEventListener('error', () => rej(new Error('Video nicht lesbar')), { once: true });
+      setTimeout(() => rej(new Error('Zeitüberschreitung')), 12000);
+      v.src = src;
+    });
+    const dur = v.duration;
+    if (isFinite(dur) && dur > 0.6) await new Promise(res => { v.addEventListener('seeked', res, { once: true }); setTimeout(res, 1500); v.currentTime = Math.min(1, dur / 3); });
+    const blob = await canvasBlob(v, 320, Math.max(1, Math.round(320 * v.videoHeight / (v.videoWidth || 1))));
+    return { url: URL.createObjectURL(blob), own: true, dur };
+  } finally { v.removeAttribute('src'); try { v.load(); } catch {} URL.revokeObjectURL(src); }
+}
+
+function openInfo() { $('#info').hidden = false; drawInfo('main'); }
+function clearInfo() {
+  const body = $('#iBody');
+  freeMedia(body); body.querySelectorAll('[data-lazy]').forEach(x => ioPanel.unobserve(x));
+  body.textContent = ''; body.scrollTop = 0; INFO.more = null;
+}
+function closeInfo() { clearInfo(); $('#info').hidden = true; }
+function goToMsg(i) { if (isNarrow()) closeInfo(); jumpTo(i, true); }
+function drawInfo(view, tab) {
+  INFO.view = view; if (tab) INFO.tab = tab;
+  clearInfo();
+  const main = view === 'main';
+  $('#iBack').hidden = main; $('#iTabs').hidden = view !== 'lists';
+  $('#iTitle').textContent = main ? (S.group ? 'Gruppeninfo' : 'Kontaktinfo') : view === 'stars' ? 'Mit Stern markierte Nachrichten' : 'Medien, Links und Doks';
+  for (const t of $('#iTabs').children) { t.classList.toggle('on', t.dataset.tab === INFO.tab); t.lastChild.textContent = tabItems(t.dataset.tab).length.toLocaleString('de-DE'); }
+  if (main) drawInfoMain($('#iBody')); else if (view === 'stars') drawInfoStars($('#iBody')); else drawInfoTab($('#iBody'));
+}
+function goBtn(i) {
+  const b = el('button', 'ib'); b.innerHTML = ICON.chat; b.title = 'Im Chat anzeigen';
+  b.addEventListener('click', () => goToMsg(i));
+  return b;
+}
+function mediaCell(i) {
+  const m = S.msgs[i], cell = el('button', 'cell'), img = new Image();
+  cell.title = who(m.sender) + ' · ' + shortDate(m) + ', ' + m.time; img.alt = ''; cell.append(img);
+  let dur = null;
+  if (m.media !== 'image') { const bar = el('div', 'cell-b'); bar.innerHTML = m.media === 'gif' ? '<span>GIF</span>' : ICON.play.replace(/width="20" height="20"/, 'width="13" height="13"'); dur = el('span'); bar.append(dur); cell.append(bar); }
+  lazy(cell, () => thumb(i).then(t => { img.src = t.url; cell.classList.add('ok'); if (dur && m.media === 'video' && isFinite(t.dur)) dur.textContent = fmtDur(t.dur); }, () => cell.classList.add('fail')), ioPanel);
+  cell.addEventListener('click', () => openLightbox(i));
+  return cell;
+}
+function docItem(i) {
+  const m = S.msgs[i], name = prettyName(m.fileName), contact = m.media === 'contact', ext = extOf(name).toUpperCase().slice(0, 4) || 'DATEI';
+  const row = el('div', 'l-item'), main = el('div', 'l-main'), ic = el('div', 'doc-ic' + (contact ? ' round' : '')), tx = el('div', 'doc-tx');
+  ic.innerHTML = contact ? ICON.user : esc(ext);
+  tx.append(el('div', 'doc-name', contact ? name.replace(/\.vcf$/i, '') : name), el('div', 'doc-sub', [contact ? 'Kontakt' : ext, fmtBytes(m.entry.size), shortDate(m), who(m.sender)].join(' · ')));
+  main.append(ic, tx); main.title = 'Öffnen / herunterladen';
+  main.addEventListener('click', () => openEntry(m.entry, name));
+  row.append(main, goBtn(i));
+  return row;
+}
+function linkItem(it) {
+  const m = S.msgs[it.i], row = el('div', 'l-item'), a = el('a', 'l-main'), ic = el('div', 'doc-ic round'), tx = el('div', 'doc-tx');
+  let host = ''; try { host = new URL(it.href).hostname.replace(/^www\./, ''); } catch {}
+  a.href = it.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; ic.innerHTML = ICON.link;
+  tx.append(el('div', 'doc-name', host || it.url), el('div', 'doc-sub link-url', it.url), el('div', 'doc-sub', shortDate(m) + ' · ' + who(m.sender)));
+  a.append(ic, tx); row.append(a, goBtn(it.i));
+  return row;
+}
+function audioItem(i) {
+  const m = S.msgs[i], row = el('div', 'l-item'), main = el('div', 'l-main col');
+  main.append(el('div', 'doc-sub', who(m.sender) + ' · ' + shortDate(m) + ', ' + m.time), buildAudio(m, el('div'), ioPanel));
+  row.append(main, goBtn(i));
+  return row;
+}
+function drawInfoMain(body) {
+  const links = getLinks(), partner = S.parts.find(p => p !== S.me) || '';
+  const count = f => S.msgs.reduce((n, m) => n + (f(m) ? 1 : 0), 0);
+  // Profil
+  const prof = el('div', 'i-card i-profile'), av = el('div', 'avatar');
+  if (S.group) { av.innerHTML = ICON.group; av.style.background = '#8696a0'; } else { av.textContent = initials(S.title); av.style.background = colorOf(partner); }
+  prof.append(av, el('div', 'i-name', S.title));
+  const sub = S.group ? 'Gruppe · ' + S.parts.length + ' Mitglieder' : S.alt;
+  if (sub) prof.append(el('div', 'i-sub', sub));
+  body.append(prof);
+  // Medien, Links und Doks
+  const mc = el('div', 'i-card'), head = el('button', 'i-rowbtn');
+  head.append(el('span', '', 'Medien, Links und Doks'), el('span', 'n', (S.gallery.length + links.length + S.docs.length).toLocaleString('de-DE')));
+  head.insertAdjacentHTML('beforeend', ICON.right);
+  head.addEventListener('click', () => drawInfo('lists', 'media'));
+  mc.append(head);
+  if (S.gallery.length) { const strip = el('div', 'i-strip'); for (const i of S.gallery.slice(-4).reverse()) strip.append(mediaCell(i)); mc.append(strip); }
+  body.append(mc);
+  // Mit Stern markierte Nachrichten
+  const sc = el('div', 'i-card'), sb = el('button', 'i-rowbtn'), sic = el('span', 'ic');
+  sic.innerHTML = ICON.star; sb.append(sic, el('span', '', 'Mit Stern markierte Nachrichten'), el('span', 'n', S.stars.size ? starredList().length.toLocaleString('de-DE') : 'Keine'));
+  sb.firstChild.style.flex = 'none'; sb.children[1].style.flex = '1';
+  sb.insertAdjacentHTML('beforeend', ICON.right);
+  sb.addEventListener('click', () => drawInfo('stars'));
+  sc.append(sb); body.append(sc);
+  // Übersicht
+  const st = el('div', 'i-card'); st.append(el('div', 'i-h', 'Übersicht'));
+  const stat = (label, value, tab) => {
+    const r = el(tab ? 'button' : 'div', 'i-stat');
+    r.append(el('span', '', label), el('b', '', typeof value === 'number' ? value.toLocaleString('de-DE') : value));
+    if (tab) r.addEventListener('click', () => drawInfo('lists', tab));
+    st.append(r);
+  };
+  stat('Nachrichten', S.msgs.length);
+  stat('Zeitraum', shortDate(S.msgs[0]) + ' – ' + shortDate(S.msgs[S.msgs.length - 1]));
+  stat('Fotos', S.gallery.filter(i => S.msgs[i].media === 'image').length, 'media');
+  stat('Videos und GIFs', S.gallery.filter(i => S.msgs[i].media !== 'image').length, 'media');
+  stat('Sprachnachrichten und Audio', S.audios.length, 'audio');
+  stat('Dokumente', S.docs.length, 'docs');
+  stat('Links', links.length, 'links');
+  const calls = count(m => m.kind === 'call'); if (calls) stat('Anrufe', calls);
+  const gone = count(m => m.kind === 'omitted' || (m.kind === 'media' && !m.entry)); if (gone) stat('Medien, die im Export fehlen', gone);
+  body.append(st);
+  // Personen
+  const pc = el('div', 'i-card'); pc.append(el('div', 'i-h', S.group ? S.parts.length + ' Mitglieder' : 'Nachrichten pro Person'));
+  for (const p of S.parts) {
+    const r = el('div', 'i-person'), a = el('div', 'avatar', initials(nice(p))), tx = el('div');
+    a.style.background = colorOf(p);
+    tx.append(el('b', '', p === S.me ? 'Du · ' + nice(p) : nice(p)), el('small', '', S.counts.get(p).toLocaleString('de-DE') + ' Nachrichten'));
+    r.append(a, tx); pc.append(r);
+  }
+  body.append(pc);
+}
+function drawInfoTab(body) {
+  const tab = INFO.tab, items = tabItems(tab);
+  if (!items.length) { body.append(el('div', 'i-empty', EMPTY[tab])); return; }
+  let pos = items.length - 1, month = null, box = null;      // neueste zuerst, nach Monaten gruppiert
+  const more = () => {
+    for (let n = 0; pos >= 0 && n < 150; n++, pos--) {
+      const it = items[pos], i = tab === 'links' ? it.i : it, m = S.msgs[i], mk = m.day.slice(0, 7);
+      if (mk !== month) {
+        month = mk;
+        body.append(el('div', 'g-month', m.ts.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })));
+        box = el('div', tab === 'media' ? 'grid' : 'i-list'); body.append(box);
+      }
+      box.append(tab === 'media' ? mediaCell(i) : tab === 'docs' ? docItem(i) : tab === 'audio' ? audioItem(i) : linkItem(it));
+    }
+  };
+  INFO.more = () => { if (pos >= 0 && body.scrollHeight - body.scrollTop - body.clientHeight < 1500) more(); };
+  more();
+}
+const KIND_LABEL = { image: 'Foto', video: 'Video', gif: 'GIF', sticker: 'Sticker', audio: 'Sprachnachricht', contact: 'Kontakt', doc: 'Dokument' };
+function starPreview(m) {
+  if (m.kind === 'media') return (KIND_LABEL[m.media] || 'Datei') + (m.media === 'doc' ? ': ' + prettyName(m.fileName) : '') + (m.text ? ' · ' + m.text : '');
+  if (m.kind === 'location') return 'Standort';
+  if (m.kind === 'call') return m.label;
+  if (m.kind === 'poll') return 'Umfrage: ' + m.question;
+  return m.text || '';
+}
+function drawInfoStars(body) {
+  const items = starredList();
+  if (!items.length) {
+    const e = el('div', 'i-empty');
+    e.append(el('div', '', 'Noch keine Nachrichten mit Stern.'), el('div', '', window.matchMedia('(hover: none)').matches ? 'Eine Nachricht lange gedrückt halten und „Mit Stern markieren“ wählen.' : 'Mit Rechtsklick oder Doppelklick auf eine Nachricht markieren.'));
+    e.lastChild.style.marginTop = '8px'; e.lastChild.style.fontSize = '13px';
+    body.append(e); return;
+  }
+  const box = el('div', 'i-list'); body.append(box);
+  for (const i of items.slice().reverse()) {
+    const m = S.msgs[i], row = el('div', 'l-item s-item'), main = el('div', 'l-main'), tx = el('div', 'doc-tx');
+    if (m.kind === 'media' && m.entry && (m.media === 'image' || m.media === 'video' || m.media === 'gif')) {
+      const th = el('div', 's-thumb'), img = new Image(); img.alt = ''; th.append(img); main.append(th);
+      lazy(th, () => thumb(i).then(t => { img.src = t.url; }, () => {}), ioPanel);
+    }
+    tx.append(el('div', 'doc-sub', who(m.sender) + ' · ' + shortDate(m) + ', ' + m.time), el('div', 's-text', starPreview(m)));
+    main.append(tx); main.style.cursor = 'pointer'; main.title = 'Im Chat anzeigen';
+    main.addEventListener('click', () => goToMsg(i));
+    const un = el('button', 'ib'); un.innerHTML = ICON.starOn; un.title = 'Stern entfernen'; un.style.color = '#f5b100';
+    un.addEventListener('click', () => toggleStar(i));
+    row.append(main, un); box.append(row);
+  }
+}
+for (const [k, label] of Object.entries(TABS)) {
+  const t = el('button', 'tab'); t.dataset.tab = k; t.append(label, el('small', '', ''));
+  t.addEventListener('click', () => drawInfo('lists', k));
+  $('#iTabs').append(t);
+}
+$('#iBody').addEventListener('scroll', () => { if (INFO.more) INFO.more(); }, { passive: true });
+$('#hWho').addEventListener('click', () => { if ($('#info').hidden) openInfo(); else closeInfo(); });
+$('#iClose').addEventListener('click', closeInfo);
+$('#iBack').addEventListener('click', () => drawInfo('main'));
+
+/* ---------- Stern in der Bildansicht ---------- */
+function drawLbStar() {
+  const m = S.msgs[S.gallery[LB.pos]], on = m && S.stars.has(m.id), b = $('#lbStar');
+  b.innerHTML = on ? ICON.starOn : ICON.star; b.style.color = on ? '#f5b100' : '';
+  b.title = on ? 'Stern entfernen' : 'Mit Stern markieren';
+}
+$('#lbStar').addEventListener('click', () => toggleStar(S.gallery[LB.pos]));
+
+/* ---------- Bedienelemente ---------- */
+const setIcon = (id, icon) => $(id).insertAdjacentHTML('afterbegin', icon);
+setIcon('#bSearch', ICON.search); setIcon('#bDate', ICON.cal); setIcon('#bMe', ICON.user); setIcon('#bOpen', ICON.folder);
+setIcon('#qUp', ICON.up); setIcon('#qDown', ICON.down); setIcon('#qClose', ICON.x); setIcon('#toBottom', ICON.down);
+setIcon('#lbGo', ICON.chat); setIcon('#iBack', ICON.back); setIcon('#iClose', ICON.x);
+setIcon('#lbDl', ICON.dl); setIcon('#lbClose', ICON.x); setIcon('#lbPrev', ICON.left); setIcon('#lbNext', ICON.right);
+function setTheme(t) { document.documentElement.dataset.theme = t; $('#bTheme').innerHTML = t === 'dark' ? ICON.sun : ICON.moon; }
+setTheme(store.get('wa-viewer:theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('#bTheme').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(t); store.set('wa-viewer:theme', t); });
+$('#bSearch').addEventListener('click', () => toggleSearch($('#searchbar').hidden));
+$('#qClose').addEventListener('click', () => toggleSearch(false));
+$('#qUp').addEventListener('click', () => stepHit(-1));
+$('#qDown').addEventListener('click', () => stepHit(1));
+$('#bMe').addEventListener('click', () => askMe(false));
+$('#toBottom').addEventListener('click', toBottom);
+$('#bOpen').addEventListener('click', () => { $('#app').hidden = true; $('#start').hidden = false; });
+$('#bBack').addEventListener('click', () => { $('#start').hidden = true; $('#app').hidden = false; });
+$('#bDate').addEventListener('click', e => {
+  if (e.target === $('#dateIn')) return;
+  const d = $('#dateIn');
+  try { d.showPicker(); } catch { d.style.pointerEvents = 'auto'; d.focus(); d.click(); }
+});
+$('#dateIn').addEventListener('change', () => {
+  const v = $('#dateIn').value; if (!v) return;
+  let i = S.msgs.findIndex(m => m.day >= v); if (i < 0) i = S.msgs.length - 1;
+  jumpTo(i, false, 'start');
+});
+$('#bFiles').addEventListener('click', () => $('#pickFiles').click());
+$('#bDir').addEventListener('click', () => $('#pickDir').click());
+for (const id of ['#pickFiles', '#pickDir']) $(id).addEventListener('change', e => { const f = [...e.target.files]; const label = f[0] && f[0].webkitRelativePath ? f[0].webkitRelativePath.split('/')[0] : ''; e.target.value = ''; load(f, label); });
+
+document.addEventListener('keydown', e => {
+  if (!$('#lb').hidden) {
+    if (e.key === 'Escape') closeLightbox(); else if (e.key === 'ArrowLeft') navLightbox(-1); else if (e.key === 'ArrowRight') navLightbox(1);
+    return;
+  }
+  if (e.key === 'Escape' && MENU.i >= 0) { closeMenu(); return; }
+  if (e.key === 'Escape') { if (!$('#dlg').hidden) $('#dlg').hidden = true; else if (!$('#searchbar').hidden) toggleSearch(false); else if (!$('#info').hidden) closeInfo(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && S.loaded && !$('#app').hidden) { e.preventDefault(); toggleSearch(true); }
+});
+
+/* ---------- Drag & Drop (Dateien, ZIP oder ganzer Ordner) ---------- */
+async function collectDropped(dt) {
+  const direct = [...dt.files];
+  const items = [...dt.items].filter(it => it.kind === 'file');
+  const handles = items.map(it => { try { return it.getAsFileSystemHandle ? it.getAsFileSystemHandle() : null; } catch { return null; } });
+  const entries = items.map(it => { try { return it.webkitGetAsEntry ? it.webkitGetAsEntry() : null; } catch { return null; } });
+  let label = '';
+  try {
+    const hs = (await Promise.all(handles)).filter(Boolean);
+    if (hs.length) {
+      const out = [];
+      const walk = async h => { if (h.kind === 'file') out.push(await h.getFile()); else for await (const c of h.values()) await walk(c); };
+      for (const h of hs) { if (h.kind === 'directory' && !label) label = h.name; await walk(h); }
+      if (out.length) return { files: out, label };
+    }
+  } catch {}
+  try {
+    const es = entries.filter(Boolean);
+    if (es.length) {
+      const out = [];
+      const walk = async en => {
+        if (en.isFile) out.push(await new Promise((res, rej) => en.file(res, rej)));
+        else if (en.isDirectory) {
+          const rd = en.createReader();
+          for (;;) { const batch = await new Promise((res, rej) => rd.readEntries(res, rej)); if (!batch.length) break; for (const c of batch) await walk(c); }
+        }
+      };
+      for (const en of es) { if (en.isDirectory && !label) label = en.name; await walk(en); }
+      if (out.length) return { files: out, label };
+    }
+  } catch {}
+  // Ordner ließ sich nicht lesen (manche Browser bei lokal geöffneten Seiten) -> lieber klare Meldung als leerer Chat
+  if (entries.some(en => en && en.isDirectory)) return { files: [], label: '' };
+  return { files: direct, label: '' };
+}
+let dragDepth = 0;
+const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+window.addEventListener('dragenter', e => { if (hasFiles(e)) { e.preventDefault(); dragDepth++; document.body.classList.add('drag'); } });
+window.addEventListener('dragover', e => { if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
+window.addEventListener('dragleave', e => { if (hasFiles(e)) { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) document.body.classList.remove('drag'); } });
+window.addEventListener('drop', async e => {
+  if (!hasFiles(e)) return;
+  e.preventDefault(); dragDepth = 0; document.body.classList.remove('drag');
+  const { files, label } = await collectDropped(e.dataTransfer);
+  if (!files.length) { toast('Der Ordner konnte nicht gelesen werden – bitte „Ordner auswählen“ benutzen.'); return; }
+  load(files, label);
+});
+
+// iPhone/iPad können keine Ordner auswählen
+if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) $('#bDir').hidden = true;
+
+// Beim Start: zuletzt geöffneten Chat wieder laden
+(async () => {
+  let saved = null;
+  try { if (window.indexedDB) saved = await DB.get('last'); } catch {}
+  if (!saved || !saved.files || !saved.files.length) return;
+  if (!(await load(saved.files, saved.label, true))) {
+    try { await DB.del('last'); } catch {}
+    toast('Der gespeicherte Chat ließ sich nicht mehr öffnen – bitte die ZIP-Datei erneut wählen.');
+  }
+})();
+
+window.WAViewer = { load };   // z. B. für eigene Erweiterungen / Tests
+})();
+</script>
+</body>
+</html>
